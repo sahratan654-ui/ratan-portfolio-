@@ -2,2551 +2,1978 @@
 <html lang="en">
 
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SAKSHAM KARN | CYBER DEFENSE TERMINAL</title>
     <meta name="description"
-          content="Ratan Prakash Sah | Cybersecurity Portfolio">
+        content="Portfolio of Saksham Karn: cybersecurity enthusiast, ethical hacker and aspiring SOC analyst. Final-year BCA student based in Bengaluru, India.">
+    <meta name="author" content="Saksham Karn">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SAKSHAM KARN | CYBER DEFENSE TERMINAL">
+    <meta property="og:description"
+        content="Defending the digital world, one vulnerability at a time. Cybersecurity portfolio of Saksham Karn.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://YOUR-SITE-URL/assets/og-image.png">
+    <meta name="twitter:image" content="https://YOUR-SITE-URL/assets/og-image.png">
+    <meta name="twitter:title" content="SAKSHAM KARN | CYBER DEFENSE TERMINAL">
+    <meta name="twitter:description" content="Cybersecurity enthusiast | Ethical hacker | Aspiring SOC analyst.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Rajdhani:wght@500;700&display=swap">
+    <style>
+        :root {
+            --g: #00ff88;
+            --c: #00c8ff;
+            --r: #ff3b5c;
+            --bg: #000;
+            --tx: #d4ffe9;
+            --mut: #7fb89c;
+            --ln: rgba(0, 255, 136, .25);
+            --card: rgba(0, 255, 136, .045);
+            color-scheme: dark;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
 
-    <meta name="author"
-          content="Ratan Prakash Sah">
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px))
+        }
 
-    <title>RATAN.SEC | Cybersecurity Portfolio</title>
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
 
-    <!-- Google Fonts -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+        body {
+            margin: 0;
+            background: #000;
+            color: var(--tx);
+            font: 16px/1.65 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+            overflow-x: hidden
+        }
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: #000;
+            z-index: 60
+        }
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
-        rel="stylesheet">
+        #rain {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: .22;
+            z-index: 0;
+            pointer-events: none
+        }
 
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="style.css">
+        #web {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: .72;
+            z-index: 1;
+            pointer-events: none
+        }
 
+        .grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(rgba(0, 200, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 200, 255, .07) 1px, transparent 1px);
+            background-size: 48px 48px;
+            animation: pan 8s linear infinite;
+            mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%)
+        }
+
+        @keyframes pan {
+            to {
+                background-position: 0 48px, 48px 0
+            }
+        }
+
+        main,
+        header,
+        footer {
+            position: relative;
+            z-index: 2
+        }
+
+        a {
+            color: var(--c)
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px;
+            top: 8px;
+            background: var(--g);
+            color: #000;
+            padding: 8px 14px;
+            z-index: 99
+        }
+
+        .skip:focus {
+            left: 8px
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--c);
+            outline-offset: 3px
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 50;
+            width: 100%;
+            background: rgba(0, 0, 0, .82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--ln);
+        }
+
+        .bar {
+            width: 98%;
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            gap: 16px;
+        }
+
+        .logo {
+            font: 700 18px 'Rajdhani', sans-serif;
+            letter-spacing: .12em;
+            color: var(--g);
+            text-decoration: none;
+            text-shadow: 0 0 12px var(--g)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 8px 7px;
+            font-size: 12px;
+            color: var(--tx);
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .wrap {
+            width: 98%;
+            max-width: 1800px;
+            margin-inline: auto;
+            padding: 84px 0;
+        }
+
+        h2.t {
+            font: 700 clamp(26px, 4vw, 38px) 'Rajdhani', sans-serif;
+            letter-spacing: .08em;
+            margin: 0 0 6px;
+            color: #fff;
+            text-transform: uppercase
+        }
+
+        h2.t::before {
+            content: "// ";
+            color: var(--g)
+        }
+
+        .sub {
+            color: var(--mut);
+            margin: 0 0 32px;
+            font-size: 14px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: .3s;
+            position: relative
+        }
+
+        .card:hover {
+            border-color: var(--g);
+            box-shadow: 0 0 24px rgba(0, 255, 136, .2), inset 0 0 20px rgba(0, 255, 136, .05);
+            transform: translateY(-3px)
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font: 700 19px 'Rajdhani', sans-serif;
+            color: var(--g);
+            letter-spacing: .04em
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 3px 4px 3px 0;
+            padding: 3px 10px;
+            border: 1px solid rgba(0, 200, 255, .4);
+            color: var(--c);
+            border-radius: 99px;
+            font-size: 12px
+        }
+
+        .btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px
+        }
+
+        .btn {
+            font: 600 14px 'JetBrains Mono', monospace;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--g);
+            background: var(--g);
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .25s
+        }
+
+        .btn.alt {
+            background: transparent;
+            color: var(--g)
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 22px var(--g);
+            transform: translateY(-2px)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 36px;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding-top: 50px
+        }
+
+        .boot {
+            margin: 0;
+            color: var(--g);
+            font-size: 13px;
+            min-height: 1.6em
+        }
+
+        .boot.w {
+            color: var(--c)
+        }
+
+        h1 {
+            font: 800 clamp(28px, 4.6vw, 52px)/1.1 'Rajdhani', sans-serif;
+            margin: 16px 0;
+            color: #fff;
+            letter-spacing: .02em
+        }
+
+        h1 span {
+            color: var(--g);
+            text-shadow: 0 0 18px rgba(0, 255, 136, .6)
+        }
+
+        .name {
+            font: 700 clamp(24px, 3vw, 32px) 'Rajdhani', sans-serif;
+            margin: 0;
+            color: var(--c)
+        }
+
+        .role {
+            color: var(--g);
+            font-size: 14px;
+            margin: 4px 0 14px
+        }
+
+        .glitch {
+            position: relative;
+            display: inline-block
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-t);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            overflow: hidden;
+            opacity: .7
+        }
+
+        .glitch::before {
+            color: var(--r);
+            animation: gl 3.2s infinite steps(1);
+            clip-path: inset(0 0 60% 0)
+        }
+
+        .glitch::after {
+            color: var(--g);
+            animation: gl 2.7s infinite steps(1) reverse;
+            clip-path: inset(60% 0 0 0)
+        }
+
+        @keyframes gl {
+
+            0%,
+            92%,
+            100% {
+                transform: none;
+                opacity: 0
+            }
+
+            93% {
+                transform: translate(-3px, 1px);
+                opacity: .7
+            }
+
+            96% {
+                transform: translate(3px, -1px);
+                opacity: .7
+            }
+        }
+
+        .win {
+            background: rgba(0, 10, 5, .8);
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, .12);
+            overflow: hidden
+        }
+
+        .win .hd {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--ln);
+            font-size: 12px;
+            color: var(--mut)
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--r)
+        }
+
+        .dot:nth-child(2) {
+            background: #ffc23b
+        }
+
+        .dot:nth-child(3) {
+            background: var(--g)
+        }
+
+        .win pre,
+        .out {
+            margin: 0;
+            padding: 14px;
+            font: 14px/1.6 'JetBrains Mono', monospace;
+            white-space: pre-wrap;
+            color: var(--g);
+            min-height: 150px
+        }
+
+        .cur::after {
+            content: "█";
+            animation: bl 1s steps(1) infinite;
+            color: var(--g)
+        }
+
+        @keyframes bl {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .art {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto 14px;
+            display: block;
+            filter: drop-shadow(0 0 14px rgba(0, 200, 255, .35))
+        }
+
+        .scan {
+            animation: sc 3s ease-in-out infinite alternate
+        }
+
+        @keyframes sc {
+            to {
+                transform: translateY(46px)
+            }
+        }
+
+        .about p {
+            font-size: 17px;
+            max-width: 860px
+        }
+
+        .tl {
+            border-left: 2px solid var(--g);
+            padding-left: 22px;
+            margin-left: 6px
+        }
+
+        .tl .card::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 26px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--g);
+            box-shadow: 0 0 12px var(--g)
+        }
+
+        .meta {
+            color: var(--mut);
+            font-size: 13px
+        }
+
+        .st {
+            float: right;
+            font-size: 11px;
+            padding: 2px 9px;
+            border-radius: 99px;
+            border: 1px solid
+        }
+
+        .st.ip {
+            color: #ffc23b
+        }
+
+        .st.pl {
+            color: var(--c)
+        }
+
+        .pj {
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+            width: 100%
+        }
+
+        .more {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--ln);
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        .pj[aria-expanded=true] .more {
+            display: block
+        }
+
+        .cert {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start
+        }
+
+        .cert b {
+            color: var(--g)
+        }
+
+        #tin {
+            display: flex;
+            gap: 8px;
+            padding: 0 14px 14px;
+            align-items: center
+        }
+
+        #tin span {
+            color: var(--g)
+        }
+
+        #cmd {
+            flex: 1;
+            background: none;
+            border: 0;
+            color: var(--g);
+            font: inherit;
+            caret-color: var(--g);
+            outline: 0
+        }
+
+        #tout {
+            max-height: 340px;
+            overflow: auto
+        }
+
+        .lab {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 18px
+        }
+
+        .sim {
+            display: inline-block;
+            color: #000;
+            background: var(--r);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle
+        }
+
+        canvas.cv {
+            width: 100%;
+            height: 280px;
+            display: block
+        }
+
+        #alerts {
+            font-size: 12px;
+            padding: 12px;
+            height: 230px;
+            overflow: hidden;
+            line-height: 1.7
+        }
+
+        #alerts .hi {
+            color: var(--r)
+        }
+
+        #alerts .md {
+            color: #ffc23b
+        }
+
+        #alerts .lo {
+            color: var(--c)
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--mut);
+            margin: 12px 0 4px
+        }
+
+        input.f,
+        textarea.f {
+            width: 100%;
+            background: rgba(0, 0, 0, .6);
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            color: var(--tx);
+            padding: 11px;
+            font: inherit
+        }
+
+        input.f:focus,
+        textarea.f:focus {
+            border-color: var(--g);
+            outline: 0;
+            box-shadow: 0 0 0 2px rgba(0, 255, 136, .25)
+        }
+
+        .err {
+            color: var(--r);
+            font-size: 12px;
+            min-height: 16px
+        }
+
+        .soc {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .soc a {
+            display: block
+        }
+
+        #toast {
+            min-height: 22px;
+            font-size: 13px;
+            color: var(--c);
+            margin-top: 10px
+        }
+
+        footer {
+            border-top: 1px solid var(--ln);
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--mut);
+            font-size: 13px;
+            background: rgba(0, 0, 0, .8)
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .7s, transform .7s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:860px) {
+
+            .hero,
+            .lab,
+            .contact {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                min-height: 0
+            }
+        }
+
+        @media(max-width:1180px) {
+            #burger {
+                display: block
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 100%;
+                flex-direction: column;
+                background: rgba(0, 0, 0, .97);
+                padding: 10px 4%;
+                border-bottom: 1px solid var(--ln)
+            }
+
+            nav ul.open {
+                display: flex
+            }
+
+            nav a {
+                padding: 12px 8px;
+                font-size: 14px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .photo {
+            position: relative;
+            margin: 0 auto 26px;
+            max-width: 290px;
+            padding: 3px;
+            border-radius: 20px;
+            background: linear-gradient(140deg, var(--g), var(--c) 60%, rgba(0, 255, 136, .3));
+            box-shadow: 0 0 26px rgba(0, 255, 136, .35), 0 0 64px rgba(0, 200, 255, .22);
+            animation: pg 4s ease-in-out infinite alternate
+        }
+
+        @keyframes pg {
+            to {
+                box-shadow: 0 0 36px rgba(0, 255, 136, .5), 0 0 84px rgba(0, 200, 255, .32)
+            }
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 17px;
+            background: #000
+        }
+
+        .photo::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 17px;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0, 255, 136, .05) 0 1px, transparent 1px 4px)
+        }
+
+        .photo figcaption {
+            position: absolute;
+            left: 50%;
+            bottom: -12px;
+            transform: translateX(-50%);
+            background: #000;
+            border: 1px solid var(--g);
+            color: var(--g);
+            font-size: 11px;
+            letter-spacing: .14em;
+            padding: 3px 12px;
+            border-radius: 99px;
+            white-space: nowrap;
+            z-index: 2
+        }
+
+        .tl .card+.card {
+            margin-top: 18px
+        }
+
+        .card ul {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            font-size: 14px
+        }
+
+        .st.ok {
+            color: var(--g)
+        }
+
+        #sp {
+            position: fixed;
+            left: 0;
+            top: env(safe-area-inset-top, 0px);
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--g), var(--c));
+            z-index: 70;
+            box-shadow: 0 0 10px var(--g)
+        }
+
+        #spot {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(0, 200, 255, .09), transparent 70%)
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(240px circle at var(--px, 50%) var(--py, 50%), rgba(0, 255, 136, .13), transparent 60%);
+            opacity: 0;
+            transition: opacity .3s
+        }
+
+        .card:hover::after {
+            opacity: 1
+        }
+
+        .photo {
+            max-width: clamp(250px, 24vw, 400px);
+            transition: transform .2s ease-out;
+            will-change: transform
+        }
+
+        .logo {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            font-size: clamp(11px, 2.8vw, 17px)
+        }
+
+        #burger {
+            display: none;
+            background: none;
+            border: 1px solid var(--ln);
+            color: var(--g);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        .bar2 {
+            height: 4px;
+            background: rgba(0, 255, 136, .15);
+            border-radius: 4px;
+            margin-top: 16px;
+            overflow: hidden
+        }
+
+        .bar2 i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--g), var(--c));
+            transition: width .4s
+        }
+
+        #tgf {
+            min-height: 3.2em;
+            font-size: 14px;
+            margin: 12px 0 0
+        }
+
+        #tgd {
+            font-size: 17px
+        }
+
+        @media(max-width:1180px) {
+            #burger {
+                display: block
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 100%;
+                flex-direction: column;
+                background: rgba(0, 0, 0, .97);
+                padding: 10px 4%;
+                border-bottom: 1px solid var(--ln)
+            }
+
+            nav ul.open {
+                display: flex
+            }
+
+            nav a {
+                padding: 12px 8px;
+                font-size: 14px
+            }
+        }
+
+        @media(max-width:640px) {
+
+            .wrap,
+            .bar {
+                width: calc(100% - 28px)
+            }
+
+            .wrap {
+                padding: 64px 0
+            }
+
+            .btns .btn {
+                flex: 1 1 100%;
+                text-align: center
+            }
+
+            .hero {
+                padding-top: 30px
+            }
+        }
+
+        @media(pointer:coarse) {
+            #spot {
+                display: none
+            }
+        }
+
+        .lab {
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr)
+        }
+
+        .lab>.card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column
+        }
+
+        .lab h3 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px
+        }
+
+        .lab h3 .sim {
+            margin-left: 0
+        }
+
+        canvas.cv {
+            height: auto;
+            aspect-ratio: 16/10;
+            max-height: 460px
+        }
+
+        canvas.cv.g {
+            aspect-ratio: 16/3.4;
+            max-height: 200px
+        }
+
+        #alerts {
+            flex: 1 1 0;
+            min-height: 240px;
+            height: auto;
+            overflow: hidden;
+            overflow-wrap: anywhere
+        }
+
+        @media(max-width:980px) {
+            .lab {
+                grid-template-columns: 1fr
+            }
+
+            #alerts {
+                flex: none;
+                height: 260px
+            }
+        }
+
+        @media(max-width:640px) {
+            canvas.cv {
+                aspect-ratio: 4/3
+            }
+
+            canvas.cv.g {
+                aspect-ratio: 16/7
+            }
+
+            #alerts {
+                font-size: 11px;
+                height: 240px
+            }
+
+            .lab>.card {
+                padding: 14px
+            }
+        }
+
+        #pjGrid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px
+        }
+
+        #pjGrid .pc {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            min-width: 0
+        }
+
+        #pjGrid .pc:nth-last-child(-n+2) {
+            grid-column: span 3
+        }
+
+        #pjGrid .pc.f {
+            grid-column: 1/-1
+        }
+
+        .pa {
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .pa p {
+            margin: 0 0 10px
+        }
+
+        .tg {
+            margin-top: auto;
+            padding-top: 10px
+        }
+
+        .pc.f {
+            display: grid !important;
+            grid-template-columns: 1.1fr 1fr;
+            column-gap: 32px;
+            align-items: start
+        }
+
+        .pc.f ul {
+            margin: 0;
+            align-self: center
+        }
+
+        .pc.f li {
+            margin-bottom: 8px
+        }
+
+        @media(max-width:1000px) {
+            #pjGrid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            #pjGrid .pc,
+            #pjGrid .pc:nth-last-child(-n+2) {
+                grid-column: span 1
+            }
+
+            #pjGrid .pc.f,
+            #pjGrid .pc:last-child {
+                grid-column: 1/-1
+            }
+
+            .pc.f {
+                grid-template-columns: 1fr
+            }
+
+            .pc.f ul {
+                margin-top: 6px
+            }
+        }
+
+        @media(max-width:640px) {
+            #pjGrid {
+                grid-template-columns: 1fr
+            }
+
+            #pjGrid .pc,
+            #pjGrid .pc:nth-last-child(-n+2),
+            #pjGrid .pc.f,
+            #pjGrid .pc:last-child {
+                grid-column: 1/-1
+            }
+        }
+
+        body[data-th=cyan] {
+            --g: #00c8ff;
+            --c: #00ff88;
+            --ln: rgba(0, 200, 255, .28);
+            --card: rgba(0, 200, 255, .05)
+        }
+
+        body[data-th=blue] {
+            --g: #4da3ff;
+            --c: #a78bfa;
+            --ln: rgba(77, 163, 255, .3);
+            --card: rgba(77, 163, 255, .06)
+        }
+
+        body[data-th=light] {
+            --g: #067a46;
+            --c: #0a6fa3;
+            --r: #c62840;
+            --tx: #14231c;
+            --mut: #4a5d54;
+            --ln: rgba(6, 122, 70, .3);
+            --card: rgba(255, 255, 255, .9);
+            background: #f3f7f4;
+            color-scheme: light
+        }
+
+        body[data-th=light]::before {
+            background: #f3f7f4
+        }
+
+        body[data-th=light] :is(#rain, #web, .grid, #spot) {
+            display: none
+        }
+
+        body[data-th=light] :is(header, footer, nav ul, #dock, .win, input.f, textarea.f, .photo img, .photo figcaption) {
+            background: #fff
+        }
+
+        body[data-th=light] :is(h1, h2.t) {
+            color: #0b1a13
+        }
+
+        body[data-th=light] .btn {
+            color: #fff
+        }
+
+        body[data-th=light] .btn.alt {
+            color: var(--g)
+        }
+
+        body[data-th=light] .glitch::before,
+        body[data-th=light] .glitch::after {
+            display: none
+        }
+
+        body[data-th=light] #lab .card {
+            --tx: #d4ffe9;
+            --mut: #7fb89c;
+            --g: #00ff88;
+            --c: #00c8ff;
+            --r: #ff3b5c;
+            background: #03100a;
+            color: var(--tx)
+        }
+
+        #rec {
+            display: none
+        }
+
+        body[data-th=light] #rec {
+            display: block
+        }
+
+        #dock {
+            position: fixed;
+            left: 10px;
+            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            z-index: 80;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: rgba(0, 0, 0, .85);
+            border: 1px solid var(--ln);
+            border-radius: 10px;
+            padding: 5px;
+            backdrop-filter: blur(8px);
+            max-width: calc(100% - 20px)
+        }
+
+        #dock button {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--tx);
+            font: 11px 'JetBrains Mono', monospace;
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer
+        }
+
+        #dock button[aria-pressed=true] {
+            border-color: var(--g);
+            color: var(--g)
+        }
+
+        #hud {
+            position: fixed;
+            right: 10px;
+            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            z-index: 80;
+            font-size: 12px;
+            color: var(--g);
+            border: 1px solid var(--g);
+            border-radius: 8px;
+            padding: 6px 10px;
+            background: #000;
+            display: none
+        }
+
+        footer {
+            padding-bottom: 20px
+        }
+
+        #contact.wrap {
+            padding-bottom: 24px
+        }
+
+        #fg {
+            background: none;
+            border: 0;
+            color: var(--mut);
+            opacity: .5;
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            transition: opacity .5s
+        }
+
+        #intro.off {
+            opacity: 0;
+            pointer-events: none
+        }
+
+        #intro pre {
+            color: #00ff88;
+            font: 16px/1.8 'JetBrains Mono', monospace;
+            min-height: 100px;
+            padding: 0 16px;
+            white-space: pre-wrap
+        }
+
+        .avail {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            border: 1px solid var(--ln);
+            border-radius: 14px;
+            padding: 6px 14px;
+            margin: 0 0 12px;
+            background: var(--card)
+        }
+
+        .avail i {
+            flex: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--g);
+            box-shadow: 0 0 10px var(--g);
+            animation: bl 1.6s infinite
+        }
+
+        button.tag {
+            background: none;
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        button.tag:hover {
+            background: rgba(0, 200, 255, .12);
+            border-color: var(--c)
+        }
+
+        .tag.m {
+            border-color: var(--g);
+            color: var(--g)
+        }
+
+        .flash {
+            border-color: var(--g) !important;
+            box-shadow: 0 0 34px var(--g) !important
+        }
+
+        .arch {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px
+        }
+
+        .arch .n {
+            flex: 1 1 150px;
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--ln);
+            color: var(--tx);
+            border-radius: 10px;
+            padding: 12px 8px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .25s
+        }
+
+        .arch .n[aria-pressed=true],
+        .arch .n:hover {
+            border-color: var(--g);
+            color: var(--g);
+            box-shadow: 0 0 16px rgba(0, 255, 136, .3)
+        }
+
+        .arch i {
+            color: var(--c);
+            font-style: normal
+        }
+
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px
+        }
+
+        .shots:not(:empty) {
+            margin-top: 16px
+        }
+
+        .shots img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--ln)
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px;
+            opacity: 0
+        }
+
+        #bye {
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(0, 0, 0, .7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px
+        }
+
+        #bye[hidden] {
+            display: none
+        }
+
+        #bye .card {
+            max-width: 420px
+        }
+
+        #nout {
+            margin-top: 12px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--card);
+            min-height: 200px;
+            max-height: 340px;
+            overflow: auto;
+            font-size: 13px
+        }
+
+        /* Final polish: predictable full-width layout, legible text and safer small screens */
+        :root {
+            scrollbar-gutter: stable
+        }
+
+        .bar {
+            width: min(98%, 1800px)
+        }
+
+        .wrap {
+            width: min(98%, 1800px);
+            padding-left: clamp(0px, 0.5vw, 10px);
+            padding-right: clamp(0px, 0.5vw, 10px)
+        }
+
+        .hero {
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: clamp(20px, 2.4vw, 36px)
+        }
+
+        .hero>*,
+        .bar>*,
+        .contact>* {
+            min-width: 0
+        }
+
+        img,
+        canvas,
+        video {
+            max-width: 100%
+        }
+
+        button,
+        a,
+        input,
+        textarea {
+            touch-action: manipulation
+        }
+
+        .btn:focus-visible,
+        nav a:focus-visible,
+        #burger:focus-visible {
+            outline: 2px solid var(--c);
+            outline-offset: 3px
+        }
+
+        @media(max-width:640px) {
+
+            .wrap,
+            .bar {
+                width: calc(100% - 28px)
+            }
+
+            .wrap {
+                padding-top: 58px;
+                padding-bottom: 58px
+            }
+
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 24px;
+                padding-top: 28px
+            }
+
+            .hero h1 {
+                font-size: clamp(28px, 8vw, 42px)
+            }
+
+            .photo {
+                max-width: min(78vw, 320px)
+            }
+
+            .cards {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .contact {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .btns .btn {
+                flex: 1 1 100%;
+                text-align: center
+            }
+
+            .logo {
+                max-width: 70%;
+                font-size: 12px
+            }
+
+            .card {
+                padding: 16px
+            }
+        }
+
+        @media(min-width:641px) and (max-width:1180px) {
+            .wrap {
+                width: 96%
+            }
+
+            .bar {
+                width: 96%
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            #rain,
+            #web,
+            .grid {
+                display: none !important
+            }
+
+            .card:hover,
+            .btn:hover {
+                transform: none
+            }
+        }
+    </style>
 </head>
 
-
 <body>
-
-    <!-- ================= BACKGROUND ================= -->
-
-    <div class="cyber-background">
-
-        <div class="grid-lines"></div>
-
-        <div class="glow glow-one"></div>
-
-        <div class="glow glow-two"></div>
-
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="sp"></div>
+    <div id="spot" aria-hidden="true"></div>
+    <div id="intro" role="dialog" aria-label="Welcome">
+        <pre id="ip"></pre><button class="btn" id="skip">Skip ▸</button>
     </div>
-
-    <div id="particles"></div>
-
-
-    <!-- ================= NAVBAR ================= -->
-
-    <header class="navbar" id="navbar">
-
-        <div class="nav-inner">
-
-            <a href="#home" class="logo">
-                <span>R</span>ATAN<b>.</b>SEC
-            </a>
-
-
-            <nav id="navMenu">
-
-                <a href="#home"
-                   class="nav-link active">
-                    HOME
-                </a>
-
-                <a href="#about"
-                   class="nav-link">
-                    ABOUT
-                </a>
-
-                <a href="#skills"
-                   class="nav-link">
-                    SKILLS
-                </a>
-
-                <a href="#projects"
-                   class="nav-link">
-                    PROJECTS
-                </a>
-
-                <a href="#cyberlab"
-                   class="nav-link">
-                    CYBERLAB
-                </a>
-
-                <a href="#certifications"
-                   class="nav-link">
-                    CERTS
-                </a>
-
-                <a href="#writeups"
-                   class="nav-link">
-                    WRITE-UPS
-                </a>
-
-                <a href="#booking"
-                   class="nav-link">
-                    BOOKING
-                </a>
-
-                <a href="#contact"
-                   class="nav-link">
-                    CONTACT
-                </a>
-
+    <div id="dock" role="group" aria-label="Theme and sound"><button data-tb="">Matrix</button><button
+            data-tb="cyan">Cyan</button><button data-tb="blue">Blue</button><button
+            data-tb="light">Recruiter</button><button id="snd" aria-pressed="false">Sound off</button></div>
+    <div id="hud" role="status"></div>
+    <div id="bye" role="dialog" aria-modal="true" aria-labelledby="byet" hidden>
+        <div class="card">
+            <h3 id="byet">Before you go…</h3>
+            <p>If my profile looks like a fit, you are welcome to take my resume with you. No pressure.</p>
+            <div class="btns"><button class="btn" id="byedl">Download Resume</button><button class="btn alt"
+                    id="byex">No thanks</button></div>
+        </div>
+    </div>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="grid" aria-hidden="true"></div><canvas id="web" aria-hidden="true"></canvas>
+    <header>
+        <div class="bar"><a class="logo" href="#home">SAKSHAM KARN | ETHICAL HACKER | WEB SECURITY | DEFENSIVE TEAM </a>
+            <button id="burger" aria-expanded="false" aria-controls="menu">MENU</button>
+            <nav aria-label="Primary">
+                <ul id="menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Arsenal</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#certs">Certs</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#terminal">Terminal</a></li>
+                    <li><a href="#lab">Lab</a></li>
+                    <li><a href="#triage">Triage</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </nav>
-
-
-            <button
-                id="menuToggle"
-                class="menu-toggle"
-                aria-label="Open navigation"
-                type="button">
-
-                ☰
-
-            </button>
-
         </div>
-
     </header>
-
-
-
-    <main>
-
-
-        <!-- ================= HERO ================= -->
-
-        <section id="home" class="hero">
-
-            <div class="hero-content">
-
-
-                <div class="hero-left reveal">
-
-                    <div class="terminal-label">
-
-                        <span class="terminal-dot"></span>
-
-                        SYSTEM ONLINE
-
-                    </div>
-
-
-                    <div class="hero-command">
-
-                        <span>root@ratan:~$</span>
-
-                        <strong id="typingText"></strong>
-
-                        <i class="cursor"></i>
-
-                    </div>
-
-
-                    <h1 class="animated-name">
-
-                        <span class="name-white">
-                            Ratan
-                        </span>
-
-                        <span class="name-green">
-                            Prakash Sah.
-                        </span>
-
-                    </h1>
-
-
-                    <h2>
-
-                        CYBERSECURITY
-
-                        <strong>
-                            ENTHUSIAST
-                        </strong>
-
-                    </h2>
-
-
-                    <p class="hero-description">
-
-                        BIT student focused on cybersecurity,
-                        ethical hacking, web security, networking
-                        and practical security research.
-
-                    </p>
-
-
-                    <div class="hero-tags">
-
-                        <span>
-                            ETHICAL HACKING
-                        </span>
-
-                        <span>
-                            WEB SECURITY
-                        </span>
-
-                        <span>
-                            NETWORKING
-                        </span>
-
-                        <span>
-                            KALI LINUX
-                        </span>
-
-                    </div>
-
-
-                    <div class="hero-buttons">
-
-                        <a
-                            href="#projects"
-                            class="cyber-button primary">
-
-                            <span>
-                                ./EXPLORE_WORK
-                            </span>
-
-                            <b>→</b>
-
-                        </a>
-
-
-                        <a
-                            href="#contact"
-                            class="cyber-button">
-
-                            <span>
-                                ./CONTACT_ME
-                            </span>
-
-                            <b>→</b>
-
-                        </a>
-
-                    </div>
-
-
-                    <div class="hero-status">
-
-                        <div>
-
-                            <span>
-                                STATUS
-                            </span>
-
-                            <strong>
-
-                                <i></i>
-
-                                ONLINE
-
-                            </strong>
-
-                        </div>
-
-
-                        <div>
-
-                            <span>
-                                FOCUS
-                            </span>
-
-                            <strong>
-                                CYBERSECURITY
-                            </strong>
-
-                        </div>
-
-
-                        <div>
-
-                            <span>
-                                LOCATION
-                            </span>
-
-                            <strong>
-                                NEPAL
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="hero-right reveal">
-
-                    <div class="profile-terminal">
-
-
-                        <div class="terminal-header">
-
-                            <div class="terminal-controls">
-
-                                <span></span>
-                                <span></span>
-                                <span></span>
-
-                            </div>
-
-
-                            <div>
-                                RATAN@KALI:~
-                            </div>
-
-
-                            <div class="terminal-status">
-
-                                ● SECURE
-
-                            </div>
-
-                        </div>
-
-
-
-                        <div class="profile-container">
-
-                            <div class="scan-line"></div>
-
-
-                            <div class="profile-frame">
-
-                                <img
-                                    src="profile.jpg.jpeg"
-                                    alt="Ratan Prakash Sah"
-                                    class="profile-image">
-
-                                <div class="profile-overlay"></div>
-
-
-                                <div class="corner top-left"></div>
-
-                                <div class="corner top-right"></div>
-
-                                <div class="corner bottom-left"></div>
-
-                                <div class="corner bottom-right"></div>
-
-                            </div>
-
-
-                            <div class="profile-label">
-
-                                <span>
-                                    USER_ID
-                                </span>
-
-                                <strong>
-                                    RATAN_SAH
-                                </strong>
-
-                            </div>
-
-
-                            <div class="security-badge">
-
-                                <div class="badge-symbol">
-                                    ◈
-                                </div>
-
-                                <div>
-
-                                    <strong>
-                                        SECURITY
-                                    </strong>
-
-                                    <small>
-                                        SYSTEM ACTIVE
-                                    </small>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="terminal-footer">
-
-                            <span>
-
-                                <i></i>
-
-                                CONNECTION SECURE
-
-                            </span>
-
-                            <span>
-                                127.0.0.1
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+    <main id="main">
+        <section id="rec" class="wrap">
+            <div class="card">
+                <h3>30-second summary</h3>
+                <p><b>Saksham Karn</b> · final-year BCA student (expected 2027) · Bengaluru, India · seeking an
+                    entry-level <b>SOC Analyst L1 / Cybersecurity Analyst</b> role.</p>
+                <ul>
+                    <li>Cybersecurity Intern at 3J Infotech (Sept–Oct 2026): website vulnerability assessments with Burp
+                        Suite, Nmap and dirsearch, plus remediation support.</li>
+                    <li>Built a Wazuh SIEM/XDR home lab on Docker for alert triage, log analysis and incident reporting.
+                    </li>
+                    <li>Foundations in Linux, TCP/IP, DNS and packet analysis with Wireshark.</li>
+                </ul>
+                <div class="btns"><button class="btn" id="recdl">Download Resume</button><a class="btn alt"
+                        href="#contact">Contact</a><button class="btn alt" data-tb="">Back to hacker view</button></div>
             </div>
-
+        </section>
+        <section id="home" class="wrap hero">
+            <div>
+                <p class="boot" id="b1" aria-live="polite"></p>
+                <p class="boot w" id="b2"></p>
+                <h1>DEFENDING THE DIGITAL WORLD. <span>ONE VULNERABILITY AT A TIME.</span></h1>
+                <p class="name glitch" data-t="Saksham Karn">Saksham Karn</p>
+                <p class="role">Cybersecurity Enthusiast | Ethical Hacker | Aspiring SOC Analyst</p>
+                <p>I explore vulnerabilities, investigate security issues, analyze network traffic, and develop
+                    practical cybersecurity skills. My mission is to strengthen digital defenses through ethical
+                    hacking, vulnerability assessment, and security operations.</p>
+                <p class="avail"><i></i>Open to entry-level SOC Analyst L1 / Cybersecurity Analyst roles · Based in
+                    Bengaluru, India</p>
+                <div class="btns"><a class="btn" href="#skills">Explore My Arsenal</a><a class="btn alt"
+                        href="#projects">View Projects</a><a class="btn alt" id="resume"
+                        href="assets/Saksham_Karn_Resume.pdf" download="Saksham_Karn_Resume.pdf">Download Resume</a><a
+                        class="btn alt" href="#contact">Contact Me</a><button class="btn alt" data-tb="light">Recruiter
+                        Mode</button></div>
+                <div id="toast" role="status"></div>
+            </div>
+            <div>
+                <figure class="photo"><img src="assets/saksham-karn.jpg" alt="Portrait of Saksham Karn" width="720"
+                        height="960" fetchpriority="high">
+                    <figcaption>IDENTITY VERIFIED</figcaption>
+                </figure>
+                <div class="win">
+                    <div class="hd"><i class="dot"></i><i class="dot"></i><i class="dot"></i>&nbsp;sk@defense:~</div>
+                    <pre id="hterm" class="cur" aria-label="Animated terminal"></pre>
+                </div>
+            </div>
         </section>
 
-
-
-        <!-- ================= ABOUT ================= -->
-
-        <section id="about" class="section about">
-
-            <div class="section-heading reveal">
-
-                <span class="section-number">
-                    01 // ABOUT
-                </span>
-
-                <h2>
-
-                    Behind the
-
-                    <em>
-                        terminal.
-                    </em>
-
-                </h2>
-
-                <p>
-                    The person behind the cybersecurity journey.
-                </p>
-
+        <section id="about" class="wrap about rv">
+            <h2 class="t">About Me</h2>
+            <p class="sub">Operator profile</p>
+            <div class="card">
+                <p>I am Saksham Karn, a final-year BCA student passionate about ethical hacking, cybersecurity, Linux,
+                    web application security, network analysis, and security operations. I am developing practical
+                    skills in vulnerability assessment, threat detection, incident response, and defensive security. I
+                    am looking for opportunities to learn, contribute, and grow in the cybersecurity industry.</p>
             </div>
-
-
-            <div class="about-grid">
-
-
-                <div class="about-terminal reveal">
-
-                    <div class="terminal-header">
-
-                        <div class="terminal-controls">
-
-                            <span></span>
-                            <span></span>
-                            <span></span>
-
-                        </div>
-
-                        <span>
-                            WHOAMI
-                        </span>
-
-                    </div>
-
-
-                    <div class="terminal-body">
-
-                        <p>
-
-                            <span class="green">
-                                ratan@kali:~$
-                            </span>
-
-                            whoami
-
-                        </p>
-
-
-                        <p class="terminal-output">
-                            Ratan Prakash Sah
-                        </p>
-
-
-                        <p>
-
-                            <span class="green">
-                                ratan@kali:~$
-                            </span>
-
-                            cat profile.txt
-
-                        </p>
-
-
-                        <p class="terminal-output">
-
-                            Cybersecurity enthusiast
-                            and BIT student.
-
-                        </p>
-
-
-                        <p>
-
-                            <span class="green">
-                                ratan@kali:~$
-                            </span>
-
-                            ./mission
-
-                        </p>
-
-
-                        <p class="terminal-output">
-                            Learn. Build. Secure.
-                        </p>
-
-
-                        <p>
-
-                            <span class="green">
-                                ratan@kali:~$
-                            </span>
-
-                            <i class="cursor"></i>
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="about-content reveal">
-
-                    <span class="mini-label">
-                        // INTRODUCTION
-                    </span>
-
-
-                    <h3>
-
-                        Learning to
-
-                        <span>
-                            think like a defender.
-                        </span>
-
-                    </h3>
-
-
-                    <p>
-
-                        My name is
-
-                        <strong>
-                            Ratan Prakash Sah
-                        </strong>.
-
-                        I am a Bachelor of Information Technology
-                        student with a strong interest in
-                        cybersecurity and ethical hacking.
-
-                    </p>
-
-
-                    <p>
-
-                        I enjoy learning through practical
-                        environments, security labs, Linux,
-                        networking and controlled security
-                        testing.
-
-                    </p>
-
-
-                    <p>
-
-                        My goal is to continuously develop my
-                        technical skills and build a professional
-                        career in cybersecurity.
-
-                    </p>
-
-
-                    <div class="about-stats">
-
-                        <div class="stat-card">
-
-                            <strong>
-                                BIT
-                            </strong>
-
-                            <span>
-                                STUDENT
-                            </span>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <strong>
-                                ∞
-                            </strong>
-
-                            <span>
-                                LEARNING
-                            </span>
-
-                        </div>
-
-
-                        <div class="stat-card">
-
-                            <strong>
-                                24/7
-                            </strong>
-
-                            <span>
-                                CURIOUS
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+            <div class="card" style="margin-top:18px">
+                <h3>Education</h3>
+                <p>Bachelor of Computer Applications (BCA)<br><span class="meta">St. George College of Management and
+                        Science · Expected 2027</span></p>
             </div>
-
         </section>
 
-
-
-        <!-- ================= SKILLS ================= -->
-
-        <section id="skills" class="section skills">
-
-            <div class="section-heading center reveal">
-
-                <span class="section-number">
-                    02 // SECURITY SKILLS
-                </span>
-
-
-                <h2>
-
-                    My security
-
-                    <em>
-                        arsenal.
-                    </em>
-
-                </h2>
-
-
-                <p>
-
-                    Technologies and security areas I am
-                    currently learning and practicing.
-
-                </p>
-
-            </div>
-
-
-            <div class="skills-grid">
-
-
-                <article class="skill-card reveal">
-
-                    <div class="card-top">
-
-                        <span>01</span>
-
-                        <b>◈</b>
-
-                    </div>
-
-
-                    <h3>
-                        Ethical Hacking
-                    </h3>
-
-
-                    <p>
-
-                        Security testing, reconnaissance,
-                        enumeration and ethical hacking
-                        concepts in controlled environments.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>NMAP</span>
-
-                        <span>METASPLOIT</span>
-
-                        <span>BURP</span>
-
-                    </div>
-
-
-                    <div class="card-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="skill-card reveal">
-
-                    <div class="card-top">
-
-                        <span>02</span>
-
-                        <b>◉</b>
-
-                    </div>
-
-
-                    <h3>
-                        Web Security
-                    </h3>
-
-
-                    <p>
-
-                        Learning common web vulnerabilities,
-                        application security and secure
-                        development concepts.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>OWASP</span>
-
-                        <span>XSS</span>
-
-                        <span>SQLI</span>
-
-                    </div>
-
-
-                    <div class="card-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="skill-card reveal">
-
-                    <div class="card-top">
-
-                        <span>03</span>
-
-                        <b>◎</b>
-
-                    </div>
-
-
-                    <h3>
-                        Network Security
-                    </h3>
-
-
-                    <p>
-
-                        Networking fundamentals, network
-                        reconnaissance, traffic analysis
-                        and protocol understanding.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>TCP/IP</span>
-
-                        <span>NMAP</span>
-
-                        <span>WIRESHARK</span>
-
-                    </div>
-
-
-                    <div class="card-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="skill-card reveal">
-
-                    <div class="card-top">
-
-                        <span>04</span>
-
-                        <b>▣</b>
-
-                    </div>
-
-
-                    <h3>
-                        Kali Linux
-                    </h3>
-
-
-                    <p>
-
-                        Linux administration and practical
-                        cybersecurity work using Kali Linux.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>LINUX</span>
-
-                        <span>KALI</span>
-
-                        <span>BASH</span>
-
-                    </div>
-
-
-                    <div class="card-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="skill-card reveal">
-
-                    <div class="card-top">
-
-                        <span>05</span>
-
-                        <b>⌘</b>
-
-                    </div>
-
-
-                    <h3>
-                        Security Tools
-                    </h3>
-
-
-                    <p>
-
-                        Hands-on learning with commonly used
-                        cybersecurity and network security tools.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>BURP</span>
-
-                        <span>NMAP</span>
-
-                        <span>WIRESHARK</span>
-
-                    </div>
-
-
-                    <div class="card-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="skill-card reveal">
-
-                    <div class="card-top">
-
-                        <span>06</span>
-
-                        <b>&lt;/&gt;</b>
-
-                    </div>
-
-
-                    <h3>
-                        Programming
-                    </h3>
-
-
-                    <p>
-
-                        Programming knowledge used for
-                        automation, learning and security projects.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>PYTHON</span>
-
-                        <span>C/C++</span>
-
-                        <span>JAVA</span>
-
-                    </div>
-
-
-                    <div class="card-arrow">
-                        →
-                    </div>
-
-                </article>
-
-            </div>
-
+        <section id="skills" class="wrap">
+            <h2 class="t">Arsenal</h2>
+            <p class="sub">Taken from my resume. Tags with ↗ link to the project or role where I used them.</p>
+            <div class="cards" id="skillGrid"></div>
         </section>
 
-
-
-        <!-- ================= PROJECTS ================= -->
-
-        <section id="projects" class="section projects">
-
-            <div class="section-heading reveal">
-
-                <span class="section-number">
-                    03 // PROJECTS
-                </span>
-
-
-                <h2>
-
-                    Things I have
-
-                    <em>
-                        built.
-                    </em>
-
-                </h2>
-
-
-                <p>
-                    Practical projects from my cybersecurity journey.
-                </p>
-
-            </div>
-
-
-            <div class="featured-project reveal">
-
-
-                <div class="project-terminal">
-
-                    <div class="terminal-header">
-
-                        <div class="terminal-controls">
-
-                            <span></span>
-                            <span></span>
-                            <span></span>
-
-                        </div>
-
-                        <span>
-                            TECHLITE_SECURITY
-                        </span>
-
-                        <strong class="online">
-                            ● ONLINE
-                        </strong>
-
-                    </div>
-
-
-                    <div class="project-screen">
-
-                        <div class="radar">
-
-                            <div class="radar-ring ring-one"></div>
-
-                            <div class="radar-ring ring-two"></div>
-
-                            <div class="radar-ring ring-three"></div>
-
-                            <div class="radar-line"></div>
-
-                            <span>
-                                SECURITY
-                            </span>
-
-                            <strong>
-                                ACTIVE
-                            </strong>
-
-                        </div>
-
-
-                        <div class="project-data">
-
-                            <div>
-
-                                <span>
-                                    SYSTEM
-                                </span>
-
-                                <strong>
-                                    SECURE
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    THREAT
-                                </span>
-
-                                <strong>
-                                    LOW
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <span>
-                                    MONITOR
-                                </span>
-
-                                <strong>
-                                    ACTIVE
-                                </strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
+        <section id="experience" class="wrap rv">
+            <h2 class="t">Experience</h2>
+            <p class="sub">Field log</p>
+            <div class="tl">
+                <div class="card" id="exp-3j"><span class="st ok">Latest</span>
+                    <h3>Cybersecurity Intern (Associate)</h3>
+                    <p class="meta">3J Infotech Solution Pvt. Ltd. · Bengaluru, Karnataka · September 2026 – October
+                        2026</p>
+                    <ul>
+                        <li>Strengthened website security by identifying vulnerabilities through vulnerability
+                            assessments using Burp Suite, Nmap, and dirsearch.</li>
+                        <li>Reduced exposure to potential threats by investigating security findings and helping
+                            remediate identified issues.</li>
+                        <li>Supported day-to-day website security reviews and documented findings.</li>
+                    </ul>
                 </div>
-
-
-
-                <div class="featured-info">
-
-                    <span class="project-label">
-                        FEATURED PROJECT // 01
-                    </span>
-
-
-                    <h3>
-
-                        TechElite Solutions
-
-                        <span>
-                            Secure Authentication System
-                        </span>
-
-                    </h3>
-
-
-                    <p>
-
-                        A security-focused authentication project
-                        designed to explore secure login systems,
-                        authentication concepts and application
-                        security.
-
-                    </p>
-
-
-                    <div class="project-details">
-
-                        <div>
-
-                            <span>
-                                TYPE
-                            </span>
-
-                            <strong>
-                                SECURITY SYSTEM
-                            </strong>
-
-                        </div>
-
-
-                        <div>
-
-                            <span>
-                                STATUS
-                            </span>
-
-                            <strong class="green">
-                                IN DEVELOPMENT
-                            </strong>
-
-                        </div>
-
-
-                        <div>
-
-                            <span>
-                                ROLE
-                            </span>
-
-                            <strong>
-                                DEVELOPER
-                            </strong>
-
-                        </div>
-
-
-                        <div>
-
-                            <span>
-                                FIELD
-                            </span>
-
-                            <strong>
-                                CYBERSECURITY
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="project-buttons">
-
-                        <a
-                            href="https://github.com/sahratan654-ui/TechElite-Secure-Authentication-System"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="cyber-button primary">
-
-                            VIEW PROJECT
-
-                            <b>↗</b>
-
-                        </a>
-
-
-                        <a
-                            href="https://github.com/sahratan654-ui"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="cyber-button">
-
-                            GITHUB
-
-                            <b>↗</b>
-
-                        </a>
-
-                    </div>
-
+                <div class="card" id="exp-mentor">
+                    <h3>Youth Mentor, Cybersecurity and Ethical Hacking Awareness</h3>
+                    <p class="meta">Awareness programs for school and undergraduate law students</p>
+                    <ul>
+                        <li>Delivered cybersecurity awareness and ethical hacking sessions for Class 8, 9 and 10
+                            students and BALLB 1st and 2nd-year students.</li>
+                        <li>Explained basic networking, common cybersecurity risks, digital crimes and online threats in
+                            simple, practical terms.</li>
+                        <li>Introduced ethical hacking fundamentals with emphasis on legal and authorized practices.
+                        </li>
+                    </ul>
                 </div>
-
             </div>
-
-
-
-            <div class="project-grid">
-
-
-                <article class="project-card reveal">
-
-                    <span class="project-number">
-                        PROJECT_02
-                    </span>
-
-
-                    <h3>
-                        Web Security Lab
-                    </h3>
-
-
-                    <p>
-
-                        Practical web security testing using
-                        controlled vulnerable applications.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>
-                            OWASP
-                        </span>
-
-                        <span>
-                            BURP SUITE
-                        </span>
-
-                    </div>
-
-
-                    <div class="project-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="project-card reveal">
-
-                    <span class="project-number">
-                        PROJECT_03
-                    </span>
-
-
-                    <h3>
-                        Network Analysis Lab
-                    </h3>
-
-
-                    <p>
-
-                        Network discovery, port scanning and
-                        packet analysis in a controlled environment.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>
-                            NMAP
-                        </span>
-
-                        <span>
-                            WIRESHARK
-                        </span>
-
-                    </div>
-
-
-                    <div class="project-arrow">
-                        →
-                    </div>
-
-                </article>
-
-
-
-                <article class="project-card reveal">
-
-                    <span class="project-number">
-                        PROJECT_04
-                    </span>
-
-
-                    <h3>
-                        Linux Security Lab
-                    </h3>
-
-
-                    <p>
-
-                        Practical Linux and Kali Linux security
-                        experiments and tool configuration.
-
-                    </p>
-
-
-                    <div class="skill-tags">
-
-                        <span>
-                            KALI
-                        </span>
-
-                        <span>
-                            LINUX
-                        </span>
-
-                    </div>
-
-
-                    <div class="project-arrow">
-                        →
-                    </div>
-
-                </article>
-
-            </div>
-
         </section>
 
-
-
-        <!-- ================= CYBERLAB ================= -->
-
-        <section id="cyberlab" class="section cyberlab">
-
-            <div class="section-heading center reveal">
-
-                <span class="section-number">
-                    04 // CYBERLAB
-                </span>
-
-
-                <h2>
-
-                    Behind the
-
-                    <em>
-                        screens.
-                    </em>
-
-                </h2>
-
-
-                <p>
-                    My practical cybersecurity learning environment.
-                </p>
-
-            </div>
-
-
-            <div class="cyber-terminal reveal">
-
-                <div class="terminal-header">
-
-                    <div class="terminal-controls">
-
-                        <span></span>
-                        <span></span>
-                        <span></span>
-
-                    </div>
-
-
-                    <span>
-                        ratan@kali:~/cyberlab
-                    </span>
-
-
-                    <strong class="online">
-                        ● LAB ONLINE
-                    </strong>
-
-                </div>
-
-
-                <div class="terminal-console">
-
-                    <div class="console-line">
-
-                        <span>
-                            ratan@kali:~$
-                        </span>
-
-                        <strong>
-                            ./start_security_lab
-                        </strong>
-
-                    </div>
-
-
-                    <div class="loading-bar">
-
-                        <span></span>
-
-                    </div>
-
-
-                    <p class="console-success">
-                        [✓] SECURITY LAB INITIALIZED
-                    </p>
-
-
-                    <div class="lab-command">
-
-                        <span>
-                            ratan@kali:~$
-                        </span>
-
-                        <strong>
-                            nmap -sV target.local
-                        </strong>
-
-                    </div>
-
-
-                    <div class="scan-output">
-
-                        <p>
-                            PORT
-                            <span>STATE</span>
-                            SERVICE
-                        </p>
-
-
-                        <p>
-                            22/tcp
-                            <span>OPEN</span>
-                            ssh
-                        </p>
-
-
-                        <p>
-                            80/tcp
-                            <span>OPEN</span>
-                            http
-                        </p>
-
-
-                        <p>
-                            443/tcp
-                            <span>OPEN</span>
-                            https
-                        </p>
-
-                    </div>
-
-
-                    <p class="console-success">
-                        [✓] ANALYSIS COMPLETE
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="lab-grid">
-
-
-                <article class="lab-card reveal">
-
-                    <span>
-                        01
-                    </span>
-
-
-                    <h3>
-                        Network Reconnaissance
-                    </h3>
-
-
-                    <p>
-
-                        Practicing network discovery,
-                        service enumeration and security analysis.
-
-                    </p>
-
-                </article>
-
-
-
-                <article class="lab-card reveal">
-
-                    <span>
-                        02
-                    </span>
-
-
-                    <h3>
-                        Web Application Testing
-                    </h3>
-
-
-                    <p>
-
-                        Learning web security using controlled
-                        vulnerable applications.
-
-                    </p>
-
-                </article>
-
-
-
-                <article class="lab-card reveal">
-
-                    <span>
-                        03
-                    </span>
-
-
-                    <h3>
-                        Packet Analysis
-                    </h3>
-
-
-                    <p>
-
-                        Studying network traffic and protocols
-                        using Wireshark.
-
-                    </p>
-
-                </article>
-
-
-
-                <article class="lab-card reveal">
-
-                    <span>
-                        04
-                    </span>
-
-
-                    <h3>
-                        Kali Linux
-                    </h3>
-
-
-                    <p>
-
-                        Working with Kali Linux and
-                        cybersecurity tools.
-
-                    </p>
-
-                </article>
-
-            </div>
-
+        <section id="certs" class="wrap">
+            <h2 class="t">Certifications</h2>
+            <p class="sub">Courses and job simulations completed.</p>
+            <div class="cards" id="certGrid"></div>
         </section>
 
-
-
-        <!-- ================= CERTIFICATIONS ================= -->
-
-        <section id="certifications"
-                 class="section certifications">
-
-            <div class="section-heading reveal">
-
-                <span class="section-number">
-                    05 // CERTIFICATIONS
-                </span>
-
-
-                <h2>
-
-                    Learning &
-
-                    <em>
-                        certifications.
-                    </em>
-
-                </h2>
-
-
-                <p>
-
-                    Certifications and achievements will be
-                    added as I complete them.
-
-                </p>
-
-            </div>
-
-
-            <div class="cert-grid">
-
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-number">
-                        01
-                    </div>
-
-
-                    <div class="cert-icon">
-                        🛡
-                    </div>
-
-
-                    <span>
-                        CYBERSECURITY
-                    </span>
-
-
-                    <h3>
-                        Certification
-                    </h3>
-
-
-                    <p>
-
-                        <!-- Add your actual cybersecurity
-                        certification and verification
-                        information here. -->
-
-                    </p>
-
-
-                    <small>
-                        CERTIFICATE
-                    </small>
-
-                </article>
-
-
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-number">
-                        02
-                    </div>
-
-
-                    <div class="cert-icon">
-                        &lt;/&gt;
-                    </div>
-
-
-                    <span>
-                        ETHICAL HACKING
-                    </span>
-
-
-                    <h3>
-                        Certification
-                    </h3>
-
-
-                    <p>
-
-                        <!-- Add your ethical hacking or
-                        penetration testing certification. -->
-
-                    </p>
-
-
-                    <small>
-                        CERTIFICATE
-                    </small>
-
-                </article>
-
-
-
-                <article class="cert-card reveal">
-
-                    <div class="cert-number">
-                        03
-                    </div>
-
-
-                    <div class="cert-icon">
-                        ◈
-                    </div>
-
-
-                    <span>
-                        NETWORKING
-                    </span>
-
-
-                    <h3>
-                        Certification
-                    </h3>
-
-
-                    <p>
-
-                        <!-- Add your networking or
-                        infrastructure certification. -->
-
-                    </p>
-
-
-                    <small>
-                        CERTIFICATE
-                    </small>
-
-                </article>
-                
-
-                <!-- CERTIFICATION 04 -->
-                <article class="cert-card reveal">
-
-                    <div class="cert-number">04</div>
-
-                    <div class="cert-icon">
-                        &lt;/&gt;
-                    </div>
-
-                    <!-- CERTIFICATE IMAGE -->
-                    <img
-                        src="python-certificate.jpg.jpeg"
-                        alt="Python Training Certificate - Ratan Prakash Sah"
-                        class="certificate-image">
-
-                    <span>PYTHON</span>
-
-                    <h3>
-                        Python Training
-                    </h3>
-
-                    <p>
-                        Successfully completed 25 hours of professional Python
-                        training from Broadway Infosys and Lincoln International College.
-                    </p>
-
-                    <small>
-                        25 HOURS // 2025
-                    </small>
-
-                </article>
-            </div>
-
+        <section id="projects" class="wrap">
+            <h2 class="t">Projects</h2>
+            <p class="sub">Projects from my resume, each described in full.</p>
+            <div class="cards" id="pjGrid"></div>
         </section>
 
-
-
-        <!-- ================= WRITE UPS ================= -->
-
-        <section id="writeups"
-                 class="section writeups">
-
-            <div class="section-heading center reveal">
-
-                <span class="section-number">
-                    06 // SECURITY WRITE-UPS
-                </span>
-
-
-                <h2>
-
-                    What I am
-
-                    <em>
-                        learning.
-                    </em>
-
-                </h2>
-
-
-                <p>
-
-                    Security notes, research and practical learning.
-
-                </p>
-
-            </div>
-
-
-            <div class="writeup-grid">
-
-
-                <article class="writeup-card reveal">
-
-                    <div class="writeup-top">
-
-                        <span>
-                            WEB SECURITY
-                        </span>
-
-                        <b>
-                            01
-                        </b>
-
-                    </div>
-
-
-                    <h3>
-                        Understanding XSS
-                    </h3>
-
-
-                    <p>
-
-                        A practical explanation of Cross-Site
-                        Scripting and web application security.
-
-                    </p>
-
-
-                    <a href="#"
-                       onclick="return false;">
-
-                        READ WRITE-UP
-
-                        <b>→</b>
-
-                    </a>
-
-                </article>
-
-
-
-                <article class="writeup-card reveal">
-
-                    <div class="writeup-top">
-
-                        <span>
-                            NETWORK SECURITY
-                        </span>
-
-                        <b>
-                            02
-                        </b>
-
-                    </div>
-
-
-                    <h3>
-                        Nmap Reconnaissance
-                    </h3>
-
-
-                    <p>
-
-                        Notes from learning network discovery,
-                        port scanning and service enumeration.
-
-                    </p>
-
-
-                    <a href="#"
-                       onclick="return false;">
-
-                        READ WRITE-UP
-
-                        <b>→</b>
-
-                    </a>
-
-                </article>
-
-
-
-                <article class="writeup-card reveal">
-
-                    <div class="writeup-top">
-
-                        <span>
-                            WEB SECURITY
-                        </span>
-
-                        <b>
-                            03
-                        </b>
-
-                    </div>
-
-
-                    <h3>
-                        OWASP Juice Shop
-                    </h3>
-
-
-                    <p>
-
-                        Practical learning from intentionally
-                        vulnerable web applications.
-
-                    </p>
-
-
-                    <a href="#"
-                       onclick="return false;">
-
-                        READ WRITE-UP
-
-                        <b>→</b>
-
-                    </a>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= BOOKING ================= -->
-
-        <section id="booking"
-                 class="section booking">
-
-            <div class="section-heading reveal">
-
-                <span class="section-number">
-                    07 // APPOINTMENT
-                </span>
-
-
-                <h2>
-
-                    Let's talk
-
-                    <em>
-                        security.
-                    </em>
-
-                </h2>
-
-
-                <p>
-
-                    Have a project, idea or cybersecurity topic
-                    you want to discuss?
-
-                </p>
-
-            </div>
-
-
-            <div class="booking-layout">
-
-
-                <div class="booking-info reveal">
-
-                    <div class="booking-icon">
-                        ◫
-                    </div>
-
-
-                    <span class="mini-label">
-                        BOOK A SESSION
-                    </span>
-
-
-                    <h3>
-
-                        Schedule an
-
-                        <strong>
-                            appointment.
-                        </strong>
-
-                    </h3>
-
-
-                    <p>
-
-                        Anyone can submit an appointment request.
-                        Select your preferred date and time,
-                        then tell me what you would like to discuss.
-
-                    </p>
-
-
-                    <div class="booking-contact">
-
-                        <div>
-
-                            <span>
-                                EMAIL
-                            </span>
-
-                            <strong>
-                                sahratan654@gmail.com
-                            </strong>
-
-                        </div>
-
-
-                        <div>
-
-                            <span>
-                                PHONE
-                            </span>
-
-                            <strong>
-                                9812035431
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- ================= FORMSPREE ================= -->
-
-                <form
-                    id="bookingForm"
-                    class="booking-form reveal"
-                    action="https://formspree.io/f/xnpavzqg"
-                    method="POST">
-
-
-                    <div class="form-status-bar">
-
-                        <span>
-                            ● APPOINTMENT SYSTEM
-                        </span>
-
-                        <strong>
-                            ONLINE
-                        </strong>
-
-                    </div>
-
-
-                    <div class="form-row">
-
-
-                        <div class="form-group">
-
-                            <label for="bookingName">
-                                YOUR NAME
-                            </label>
-
-
-                            <input
-                                type="text"
-                                name="name"
-                                id="bookingName"
-                                placeholder="Enter your name"
-                                autocomplete="name"
-                                required>
-
-                        </div>
-
-
-
-                        <div class="form-group">
-
-                            <label for="bookingEmail">
-                                EMAIL ADDRESS
-                            </label>
-
-
-                            <input
-                                type="email"
-                                name="email"
-                                id="bookingEmail"
-                                placeholder="Enter your email"
-                                autocomplete="email"
-                                required>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="form-row">
-
-
-                        <div class="form-group">
-
-                            <label for="bookingDate">
-                                DATE
-                            </label>
-
-
-                            <input
-                                type="date"
-                                name="date"
-                                id="bookingDate"
-                                required>
-
-                        </div>
-
-
-
-                        <div class="form-group">
-
-                            <label for="bookingTime">
-                                TIME
-                            </label>
-
-
-                            <select
-                                name="time"
-                                id="bookingTime"
-                                required>
-
-                                <option value="">
-                                    Select time
-                                </option>
-
-                                <option value="10:00 AM">
-                                    10:00 AM
-                                </option>
-
-                                <option value="12:00 PM">
-                                    12:00 PM
-                                </option>
-
-                                <option value="3:00 PM">
-                                    3:00 PM
-                                </option>
-
-                                <option value="5:00 PM">
-                                    5:00 PM
-                                </option>
-
-                                <option value="7:00 PM">
-                                    7:00 PM
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="form-group">
-
-                        <label for="bookingMessage">
-                            MESSAGE
-                        </label>
-
-
-                        <textarea
-                            name="message"
-                            id="bookingMessage"
-                            placeholder="What would you like to discuss?"
-                            required></textarea>
-
-                    </div>
-
-
-                    <input
-                        type="hidden"
-                        name="_subject"
-                        value="New Appointment Request - Ratan Portfolio">
-
-
-                    <input
-                        type="hidden"
-                        name="form_type"
-                        value="Portfolio Appointment">
-
-
-                    <button
-                        type="submit"
-                        id="bookingSubmit"
-                        class="cyber-button primary submit-button">
-
-                        <span>
-                            REQUEST APPOINTMENT
-                        </span>
-
-                        <b>
-                            →
-                        </b>
-
-                    </button>
-
-
-                    <p
-                        id="bookingStatus"
-                        class="booking-status"
-                        aria-live="polite">
-                    </p>
-
-
-
-                    <!-- ================= SUCCESS SCREEN ================= -->
-
-                    <div
-                        id="bookingSuccess"
-                        class="booking-success"
-                        aria-hidden="true">
-
-
-                        <div class="success-icon">
-                            ✓
-                        </div>
-
-
-                        <span class="success-label">
-                            REQUEST RECEIVED
-                        </span>
-
-
-                        <h3>
-                            Congratulations!
-                        </h3>
-
-
-                        <p>
-
-                            Your appointment request has been
-                            successfully submitted.
-
-                        </p>
-
-
-                        <div class="success-terminal">
-
-                            <span>
-                                SYSTEM
-                            </span>
-
-                            <strong>
-                                APPOINTMENT REQUEST LOGGED
-                            </strong>
-
-                            <span>
-                                STATUS
-                            </span>
-
-                            <strong class="green">
-                                RECEIVED ✓
-                            </strong>
-
-                        </div>
-
-
-                        <small>
-
-                            I will review your request and contact
-                            you through the email address you provided.
-
-                        </small>
-
-
-                        <button
-                            type="button"
-                            id="newBooking"
-                            class="cyber-button">
-
-                            MAKE ANOTHER REQUEST
-
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= CONTACT ================= -->
-
-        <section id="contact"
-                 class="section contact">
-
-
-            <div class="contact-box reveal">
-
-
-                <div class="section-heading center">
-
-                    <span class="section-number">
-                        08 // CONTACT
-                    </span>
-
-
-                    <h2>
-
-                        Let's connect<span>.</span>
-
-                    </h2>
-
-
-                    <p>
-
-                        Have an opportunity, project or
-                        cybersecurity discussion?
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="contact-terminal">
-
-
-                    <div class="terminal-header">
-
-
-                        <div class="terminal-controls">
-
-                            <span></span>
-                            <span></span>
-                            <span></span>
-
-                        </div>
-
-
-                        <span>
-                            ratan@kali:~/contact
-                        </span>
-
-
-                        <strong class="online">
-                            ● ONLINE
-                        </strong>
-
-                    </div>
-
-
-
-                    <div class="contact-terminal-body">
-
-
-                        <p>
-
-                            <span class="green">
-                                ratan@kali:~$
-                            </span>
-
-                            contact
-
-                        </p>
-
-
-                        <div class="contact-data">
-
-
-                            <a href="mailto:sahratan654@gmail.com">
-
-                                <small>
-                                    EMAIL
-                                </small>
-
-                                <strong>
-                                    sahratan654@gmail.com
-                                </strong>
-
-                            </a>
-
-
-
-                            <a href="tel:+9779812035431">
-
-                                <small>
-                                    PHONE
-                                </small>
-
-                                <strong>
-                                    +977 9812035431
-                                </strong>
-
-                            </a>
-
-
-
-                            <a
-                                href="https://github.com/sahratan654-ui"
-                                target="_blank"
-                                rel="noopener noreferrer">
-
-                                <small>
-                                    GITHUB
-                                </small>
-
-                                <strong>
-                                    sahratan654-ui ↗
-                                </strong>
-
-                            </a>
-
-
-
-                            <a
-                                href="https://www.linkedin.com/in/ratan-sah-207798393"
-                                target="_blank"
-                                rel="noopener noreferrer">
-
-                                <small>
-                                    LINKEDIN
-                                </small>
-
-                                <strong>
-                                    Ratan Sah ↗
-                                </strong>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="contact-buttons">
-
-
-                    <a
-                        href="mailto:sahratan654@gmail.com"
-                        class="cyber-button primary">
-
-                        EMAIL ME
-
-                        <b>
-                            ↗
-                        </b>
-
-                    </a>
-
-
-
-                    <a
-                        href="tel:+9779812035431"
-                        class="cyber-button">
-
-                        CALL ME
-
-                        <b>
-                            ↗
-                        </b>
-
-                    </a>
-
-
-
-                    <a
-                        href="https://github.com/sahratan654-ui"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="cyber-button">
-
-                        GITHUB
-
-                        <b>
-                            ↗
-                        </b>
-
-                    </a>
-
-
-
-                    <a
-                        href="https://www.linkedin.com/in/ratan-sah-207798393"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="cyber-button">
-
-                        LINKEDIN
-
-                        <b>
-                            ↗
-                        </b>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <div class="footer-inner">
-
-
-            <a href="#home"
-               class="footer-logo">
-
-                <span>
-                    RATAN
-                </span>.SEC
-
-            </a>
-
-
-            <p>
-
-                © 2026 Ratan Prakash Sah
-                · CYBERSECURITY PORTFOLIO
-
+        <section id="terminal" class="wrap rv">
+            <h2 class="t">Interactive Terminal</h2>
+            <p class="sub">Simulated shell. It only prints portfolio info and never runs real commands. Try <b>help</b>.
             </p>
-
-
-            <div class="footer-links">
-
-
-                <a
-                    href="https://github.com/sahratan654-ui"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
-                    GITHUB
-
-                </a>
-
-
-                <a
-                    href="https://github.com/sahratan654-ui/ratan-portfolio-"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
-                    PORTFOLIO
-
-                </a>
-
-
-                <a
-                    href="https://www.linkedin.com/in/ratan-sah-207798393"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
-                    LINKEDIN
-
-                </a>
-
+            <div class="win" id="tw">
+                <div class="hd"><i class="dot"></i><i class="dot"></i><i class="dot"></i>&nbsp;simulated-shell</div>
+                <div id="tout" class="out" role="log" aria-live="polite"></div>
+                <div id="tin"><span>$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"
+                        aria-label="Terminal command input"></div>
             </div>
+        </section>
 
-
-            <div class="footer-status">
-
-                <i></i>
-
-                SYSTEM ONLINE
-
+        <section id="lab" class="wrap rv">
+            <h2 class="t">Security Lab <span class="sim">SIMULATED DATA</span></h2>
+            <p class="sub">Fictional network, packets and alerts for demonstration. No real scanning or traffic is
+                involved.</p>
+            <div class="lab">
+                <div class="card">
+                    <h3>Network Topology + Packet Flow <span class="sim">SIM</span></h3><canvas id="topo" class="cv"
+                        role="img" aria-label="Simulated animated network topology with packet flow"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Alert Log <span class="sim">SIM</span></h3>
+                    <div id="alerts" aria-label="Simulated alert log"></div>
+                </div>
+                <div class="card" style="grid-column:1/-1">
+                    <h3>Threat Monitor <span class="sim">SIM</span></h3><canvas id="thr" class="cv g" role="img"
+                        aria-label="Simulated threat activity graph"></canvas>
+                </div>
             </div>
+        </section>
 
-        </div>
+        <section id="casestudy" class="wrap rv">
+            <h2 class="t">Case Study: Wazuh SOC L1 Home Lab</h2>
+            <p class="sub">Tap a component to see its role. This is a simplified view of how a single-node Wazuh
+                deployment on Docker works.</p>
+            <div class="card">
+                <div id="arch" class="arch"></div>
+                <p id="archd" class="meta" role="status" style="margin:14px 0 0;min-height:4.8em"></p>
+                <div id="shots" class="shots"></div>
+                <div id="rep"></div>
+            </div>
+        </section>
 
+        <section id="nmap" class="wrap rv">
+            <h2 class="t">Nmap Simulator <span class="sim">SIMULATED</span></h2>
+            <p class="sub">A safe imitation of Nmap output. It never sends network traffic and only accepts the
+                fictional lab targets in the examples. Real systems, including my own website, are refused.</p>
+            <div class="card">
+                <div class="btns" id="nex" style="margin:0 0 12px"></div><label for="ncmd" class="meta">Command</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="f" id="ncmd" value="nmap -sV 192.0.2.10"
+                        autocomplete="off" spellcheck="false" style="flex:1 1 260px;width:auto"><button class="btn"
+                        id="nrun" type="button">Run</button></div>
+                <pre id="nout" class="out" role="log" aria-live="polite" aria-label="Simulated Nmap output"></pre>
+            </div>
+        </section>
+
+        <section id="triage" class="wrap rv">
+            <h2 class="t">Be The SOC Analyst <span class="sim">SIMULATED</span></h2>
+            <p class="sub">Four fictional alerts. Triage each one within 1 minute. These are educational scenarios, not
+                real incidents.</p>
+            <div class="card" id="tg">
+                <div class="meta" id="tgs"></div>
+                <h3 id="tgt"></h3>
+                <p id="tgd"></p>
+                <div class="btns" id="tgb"></div>
+                <p id="tgf" role="status" aria-live="polite"></p>
+                <div class="bar2"><i id="tgp"></i></div>
+            </div>
+        </section>
+
+        <section id="challenges" class="wrap rv">
+            <h2 class="t">Awareness &amp; Challenges <span class="sim">SIMULATED</span></h2>
+            <p class="sub">Quick fictional exercises. Nothing here touches real systems.</p>
+            <div class="card">
+                <div class="btns" id="ctabs" role="tablist" style="margin:0 0 14px"></div>
+                <div id="cq"></div>
+            </div>
+        </section>
+
+        <section id="recs" class="wrap rv" hidden>
+            <h2 class="t">Recommendations</h2>
+            <div class="cards" id="recG"></div>
+        </section>
+
+        <section id="contact" class="wrap rv">
+            <h2 class="t">Contact</h2>
+            <p class="sub">Open to learning and entry-level security opportunities.</p>
+            <div class="contact">
+                <div class="card soc">
+                    <h3>Connect</h3>
+                    <a class="btn alt" href="mailto:rickeykrn@gmail.com">Email · rickeykrn@gmail.com</a>
+                    <a class="btn alt" href="https://github.com/karnarickey" target="_blank"
+                        rel="noopener noreferrer">GitHub · karnarickey</a>
+                    <a class="btn alt" href="https://www.linkedin.com/in/saksham-karn-13502135b/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn · Saksham Karn</a>
+                    <a class="btn alt" href="https://www.facebook.com/saksham.karna.2025" target="_blank"
+                        rel="noopener noreferrer">Facebook · Saksham Karn</a>
+                    <a class="btn alt" href="https://www.instagram.com/karnasaksham7/" target="_blank"
+                        rel="noopener noreferrer">Instagram · karnasaksham7</a>
+                    <a class="btn alt" href="https://sakshamkarn.graphy.com/" target="_blank"
+                        rel="noopener noreferrer">Website · Online Free E-Book</a>
+                </div>
+                <form class="card" id="cf" novalidate><input class="hp" id="hp" tabindex="-1" autocomplete="off"
+                        aria-hidden="true">
+                    <h3>Send a message</h3>
+                    <label for="fn">Name</label><input class="f" id="fn" autocomplete="name" required>
+                    <div class="err" id="en"></div>
+                    <label for="fe">Email</label><input class="f" id="fe" type="email" autocomplete="email" required>
+                    <div class="err" id="ee"></div>
+                    <label for="fm">Message</label><textarea class="f" id="fm" rows="5" required></textarea>
+                    <div class="err" id="em"></div>
+                    <button class="btn" type="submit">Send Message</button>
+                    <p class="meta">Opens your email app with the message prefilled. No keys or servers involved.</p>
+                    <div id="fs" role="status" class="meta"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© <span id="yr"></span> Saksham Karn · Cybersecurity Portfolio · Bengaluru, India · Built for learning and defense. Lab data on this site is simulated.</p>
+        <p>Five flags are hidden on this page. Curious people click things. <button id="fg"
+                aria-label="Hidden flag">◈</button></p>
     </footer>
 
+    <script>
+        const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, sleep = ms => new Promise(r => setTimeout(r, ms));
+        const EMAIL = 'rickeykrn@gmail.com', RESUME_URL = '';
+        // OWNER CONFIG: fill these in with real data (empty = hidden, so no broken links)
+        const CERT_LINKS = {}, RECS = [], SHOTS = [], REPORT_URL = '', FORM_ENDPOINT = '';
+        // RECS: [{name,role,text}] real recommendations only. SHOTS: ['assets/wazuh-1.png']. REPORT_URL: 'assets/sample-report.pdf'. FORM_ENDPOINT: a free Formspree URL.
+        const EV = { 'burp suite': 'exp-3j', 'nmap': 'exp-3j', 'dirsearch': 'exp-3j', 'vulnerability assessment': 'exp-3j', 'vulnerability identification': 'exp-3j', 'web application security': 'exp-3j', 'security remediation': 'exp-3j', 'website security review': 'exp-3j', 'wazuh (siem/xdr)': 'pj-0', 'docker': 'pj-0', 'alert triage': 'pj-0', 'log analysis': 'pj-0', 'incident reporting': 'pj-0', 'security event monitoring': 'pj-0', 'security hardening': 'pj-0', 'packet analysis': 'pj-1', 'tcp/ip': 'pj-1', 'dns': 'pj-1', 'network monitoring': 'pj-1' };
+        const SK = [['Security Operations', ['Security Event Monitoring', 'Log Analysis', 'Alert Triage', 'Incident Reporting', 'Incident Analysis Fundamentals', 'Security Hardening']], ['Cybersecurity', ['Vulnerability Assessment', 'Vulnerability Identification', 'Web Application Security', 'Security Remediation', 'Website Security Review']], ['Networking', ['TCP/IP', 'OSI Model', 'DNS', 'DHCP', 'Routing and Switching', 'VPN', 'Packet Analysis', 'Network Monitoring', 'Network Troubleshooting']], ['Security Tools', ['Wazuh (SIEM/XDR)', 'Wireshark', 'Nmap', 'Burp Suite', 'dirsearch', 'Kali Linux']], ['Systems & Tools', ['Linux (Kali, Ubuntu)', 'Windows', 'Docker', 'SSH', 'PuTTY', 'VMware', 'VirtualBox']], ['Programming', ['Python', 'Shell Scripting', 'Java', 'C', 'R']]];
+        const CE = [['Certified in Cybersecurity Assessment', 'LearnTube.AI'], ['Certified in Cybersecurity Fundamentals', 'Certificate'], ['Certified in Ethical Hacking Assessments', 'LearnTube.AI'], ['Certified in Linux Basic to Linux Advanced', 'LearnTube.AI'], ['Certified in Data Analysis and Job Simulation Visualization', 'Accenture'], ['Master Certification in AI Tools and ChatGPT Workshop', 'BE10X'], ['Cyber Job Simulation', 'Deloitte'], ['GenAI Powered Data Analytics Job Simulation', 'Tata']];
+        const PJ = [['Wazuh SOC Level 1 (L1) Home Lab', 'Built', 'A single-node Wazuh SIEM/XDR lab running on Docker, built to practise the daily work of a SOC Level 1 analyst: security monitoring, log analysis, alert investigation and incident reporting. Everything runs in my own home environment, so I can study safely how security events are generated, prioritised and documented.', 'This is my main hands-on SOC project, and it shows how I work: evidence first, no assumptions.', ['Wazuh', 'Docker', 'Linux', 'SIEM/XDR', 'Alert Triage', 'Log Analysis', 'Incident Reporting'], ['Investigated Wazuh alerts, including Rule ID 19007, reviewing rule descriptions, severity levels, usernames, source IPs and authentication results.', 'Performed SOC L1 alert triage by examining available evidence and documenting findings without assuming unverified facts.', 'Prepared structured security incident and alert triage reports using evidence-based incident classification.', 'Reviewed lab hardening measures, exposed service ports, container status and security configuration checks.', 'Produced IT hygiene reporting to understand how security events are identified, investigated and documented.']],
+        ['Packet Analyser', 'Project', 'A network traffic analysis tool for inspecting packet-level data. It lets me look inside captured traffic to see how information moves across a network, which protocols are involved, and where unusual patterns might appear.', 'Packet-level visibility is a core SOC skill: it helps confirm what actually happened on the network behind an alert. This project reinforces my TCP/IP, DNS and packet analysis fundamentals.', ['Packet Analysis', 'TCP/IP', 'DNS', 'Network Monitoring'], []],
+        ['Motion Detector', 'Project', 'A movement detection project that senses motion and raises an alert when it happens. It is a practical exercise in turning a raw input into a meaningful event and notifying someone.', 'It is the same detect-and-alert idea that sits behind security monitoring, where tools raise alerts for analysts to review.', ['Detection', 'Alerting', 'Monitoring'], []],
+        ['Smart Safety Application', 'Project', 'A safety-focused application built around helping people stay safe. It reflects my interest in using technology for protection and awareness.', 'The same motivation drives my cybersecurity awareness sessions with students: practical safety for everyday users.', ['Application Development', 'User Safety'], []],
+        ['AI Virtual Assistant (Jarvis)', 'Project', 'A voice-based assistant that automates everyday tasks, so a spoken request can replace doing it by hand. I built it as a hands-on way to explore automation and voice interaction.', 'Automation matters in security operations too, where repetitive work is scripted so analysts can spend their time investigating.', ['Voice Interaction', 'Automation', 'AI'], []],
+        ['Personal Cybersecurity Portfolio', 'Live', 'This website: a SOC-inspired portfolio with a simulated terminal, a clearly labelled simulated security lab and a SOC triage challenge. It brings my resume, skills, certifications and projects together in one responsive page.', 'It is a place to show how I think about security, with honesty about what is real and what is simulated.', ['HTML', 'CSS', 'JavaScript', 'Responsive Design', 'Accessibility'], []]];
+        const h = (t) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        $('#skillGrid').innerHTML = SK.map(s => `<div class="card rv"><h3>${h(s[0])}</h3>${s[1].map(t => EV[t.toLowerCase()] ? `<button class="tag ev" data-ev="${EV[t.toLowerCase()]}" title="See where I used this">${h(t)} ↗</button>` : `<span class="tag">${h(t)}</span>`).join('')}</div>`).join('');
+        $('#certGrid').innerHTML = CE.map(c => `<div class="card rv cert"><b>✔</b><div><div>${h(c[0])}</div><div class="meta">${h(c[1])}</div>${CERT_LINKS[c[0]] ? `<a href="${h(CERT_LINKS[c[0]])}" target="_blank" rel="noopener noreferrer">Verify ↗</a>` : ''}</div></div>`).join('');
+        $('#pjGrid').innerHTML = PJ.map((p, i) => `<article id="pj-${i}" class="card pc rv${p[5].length ? ' f' : ''}"><div class="pa"><span class="st ${p[1] == 'Project' ? 'pl' : 'ok'}">${p[1]}</span><h3>${h(p[0])}</h3><p>${h(p[2])}</p><p class="meta">${h(p[3])}</p><div class="tg">${p[4].map(x => `<span class="tag">${h(x)}</span>`).join('')}</div></div>${p[5].length ? '<ul>' + p[5].map(b => '<li>' + h(b) + '</li>').join('') + '</ul>' : ''}</article>`).join('');
+        document.querySelectorAll('.pj').forEach(b => b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') != 'true'));
+        // reveal + active nav
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
+        document.querySelectorAll('.rv').forEach(e => io.observe(e));
+        const links = [...document.querySelectorAll('nav a')], so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') == '#' + e.target.id)) }), { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(s => so.observe(s));
+        const bg = $('#burger'), mn = $('#menu'); if (bg && mn) { bg.onclick = () => bg.setAttribute('aria-expanded', mn.classList.toggle('open')); mn.onclick = e => { if (e.target.tagName == 'A') { mn.classList.remove('open'); bg.setAttribute('aria-expanded', 'false') } } }
+        $('#yr').textContent = new Date().getFullYear();
+        // typing
+        async function type(el, t, sp = 28) { if (RM) { el.textContent = t; return } for (const ch of t) { el.textContent += ch; await sleep(sp) } }
+        (async () => {
+            await type($('#b1'), '> INITIALIZING SECURE CONNECTION...'); await sleep(RM ? 0 : 250); await type($('#b2'), '> IDENTITY VERIFIED: SAKSHAM KARN');
+            const L = ['$ whoami', 'Saksham Karn', '', '$ mission', 'Detect threats. Investigate vulnerabilities. Strengthen defenses.', '', '$ status', 'Ready to learn. Ready to defend.'], o = $('#hterm');
+            for (const l of L) { if (l[0] == '$' && !RM) await sleep(300); await type(o, l + '\n', l[0] == '$' ? 55 : 14) }
+        })();
+        // matrix rain
+        (function () {
+            const c = $('#rain'), x = c.getContext('2d'), streams = ['ANRIC', 'SAKSHAM', 'SPYDE', 'ANSHU', '127001']; let w, h, dr, raf = 0, last = 0;
+            function resize() { w = c.width = innerWidth; h = c.height = innerHeight; const cols = Math.ceil(w / 24); dr = Array.from({ length: cols }, () => ({ y: Math.random() * h, text: streams[Math.random() * streams.length | 0], offset: Math.random() * 10 | 0, speed: .35 + Math.random() * .25 })); draw() }
+            function draw() { x.clearRect(0, 0, w, h); x.fillStyle = window.__g || '#00ff88'; x.font = '600 16px monospace'; x.shadowColor = window.__g || '#00ff88'; x.shadowBlur = 5; dr.forEach((d, i) => { for (let j = 0; j < 12; j++) { const y = d.y - j * 22; if (y >= -20 && y < h + 20) x.fillText(d.text[(j + d.offset) % d.text.length], i * 24, y) } }); x.shadowBlur = 0 }
+            function frame(t) { raf = 0; if (document.hidden) return; if (t - last > 32) { const dt = last ? Math.min(t - last, 100) : 32; last = t; for (const d of dr) { d.y += d.speed * dt / 16; if (d.y - 11 * 22 > h) { d.y = -Math.random() * 200; d.text = streams[Math.random() * streams.length | 0]; d.offset = Math.random() * 10 | 0 } } draw() } raf = requestAnimationFrame(frame) }
+            function start() { if (!RM && !document.hidden && !raf) raf = requestAnimationFrame(frame) }
+            resize(); addEventListener('resize', resize); document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0 } else start() }); start()
+        })();
+        // connected web background
+        (function () {
+            const c = $('#web'), x = c.getContext('2d'); let w, h, dpr, points = [], raf = 0, last = 0;
+            function resize() { dpr = Math.min(devicePixelRatio || 1, 1.5); w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); const count = Math.min(100, Math.max(42, Math.round(w * h / 15000))); points = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32 })); draw() }
+            function draw() { x.clearRect(0, 0, w, h); for (let i = 0; i < points.length; i++) { const p = points[i]; for (let j = i + 1; j < points.length; j++) { const q = points[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy); if (d < 150) { x.strokeStyle = `rgba(0,200,255,${(1 - d / 150) * .38})`; x.lineWidth = .7; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke() } } { const M = window.__m || { x: -999, y: -999 }, d = Math.hypot(p.x - M.x, p.y - M.y); if (d < 170) { x.strokeStyle = `rgba(0,255,136,${(1 - d / 170) * .7})`; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(M.x, M.y); x.stroke() } } x.fillStyle = 'rgba(0,255,136,.8)'; x.beginPath(); x.arc(p.x, p.y, 1.5, 0, Math.PI * 2); x.fill() } }
+            function frame(t) { raf = 0; if (document.hidden) return; if (t - last > 32) { last = t; for (const p of points) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1 } draw() } raf = requestAnimationFrame(frame) }
+            function start() { if (!RM && !document.hidden && !raf) raf = requestAnimationFrame(frame) }
+            resize(); if (!RM) start(); addEventListener('resize', resize); document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0 } else start() })
+        })();
+        // terminal
+        const OUT = {
+            help: () => 'Commands: help, about, skills, projects, certifications, contact, education, resume, triage, nmap, clear\nHidden command: try  sudo hire saksham', nmap: () => { setTimeout(() => { location.hash = '#nmap' }, 400); return 'Opening the Nmap simulator (fictional targets only)…' }, 'cat flag.txt': () => { window.flag && window.flag('shell'); return 'FLAG{curious_minds_defend_better}\nNice find.' }, education: () => 'BCA, St. George College of Management and Science (expected 2027)', resume: () => { $('#resume').click(); return 'Starting resume download…' }, triage: () => { setTimeout(() => { location.hash = '#triage' }, 400); return 'Loading the SOC triage challenge (simulated)…' }, whoami: () => 'Saksham Karn: ethical hacker in training, aspiring SOC analyst.', 'sudo hire saksham': () => { setTimeout(() => { location.hash = '#contact' }, 1200); return '[sudo] password for recruiter: ********\nACCESS GRANTED. Great choice. Opening contact channel…' },
+            about: () => 'Saksham Karn: final-year BCA student (St. George College of Management and Science, expected 2027) seeking an entry-level SOC Analyst L1 / Cybersecurity Analyst role.',
+            skills: () => SK.map(s => '• ' + s[0] + ': ' + s[1].join(', ')).join('\n'),
+            projects: () => PJ.map(p => '• ' + p[0] + ' [' + p[1] + ']').join('\n'),
+            certifications: () => CE.map(c => '• ' + c[0] + ' — ' + c[1]).join('\n'),
+            contact: () => 'Email: ' + EMAIL + '\nGitHub: https://github.com/karnarickey\nLinkedIn: https://www.linkedin.com/in/saksham-karn-13502135b/\nWebsite: https://sakshamkarn.graphy.com/\nFacebook: https://www.facebook.com/saksham.karna.2025\nInstagram: https://www.instagram.com/karnasaksham7/'
+        };
+        const to = $('#tout'), ci = $('#cmd'); to.textContent = 'Simulated shell ready. Type "help".\n';
+        function add(t) { const d = document.createElement('div'); d.textContent = t; to.appendChild(d); to.scrollTop = to.scrollHeight }
+        ci.addEventListener('keydown', e => { if (e.key != 'Enter') return; const v = ci.value.trim().toLowerCase(); ci.value = ''; if (!v) return; add('$ ' + v); if (v == 'clear') { to.textContent = '' } else if (OUT[v]) add(OUT[v]()); else add('command not found: ' + v.slice(0, 30) + '. Type "help".') });
+        $('#tw').onclick = () => ci.focus(); ci.addEventListener('input', () => tick());
+        // lab
+        (function () {
+            const T = $('#topo'), G = $('#thr'), tx = T.getContext('2d'), gx = G.getContext('2d'), A = $('#alerts'), dpr = Math.min(devicePixelRatio || 1, 2);
+            const N = [[.5, .5, 'CORE'], [.5, .12, 'FW'], [.14, .28, 'WEB'], [.86, .28, 'DB'], [.14, .8, 'WKS'], [.86, .8, 'IOT']], E = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3]], P = []; let run = false, gd = Array.from({ length: 70 }, () => 20 + Math.random() * 20);
+            function rs() { [T, G].forEach(c => { c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr }) }
+            const MS = [['hi', 'Simulated brute-force pattern on WEB'], ['md', 'Simulated port-scan signature at FW'], ['lo', 'Simulated config drift flagged on WKS'], ['md', 'Simulated anomalous DNS volume from IOT'], ['lo', 'Simulated failed login burst, user "demo"'], ['hi', 'Simulated malware beacon on DB']];
+            function alert() { const m = MS[Math.random() * MS.length | 0], d = document.createElement('div'); d.className = m[0]; d.textContent = '[' + new Date().toLocaleTimeString() + '] [SIM] ' + m[1]; A.prepend(d); while (A.children.length > 1 && (A.children.length > 14 || A.scrollHeight > A.clientHeight + 2)) A.lastChild.remove() }
+            function draw() {
+                const w = T.width, h = T.height, k = Math.max(.65, Math.min(1, w / dpr / 520)); tx.clearRect(0, 0, w, h); tx.lineWidth = dpr; tx.strokeStyle = 'rgba(0,200,255,.35)'; E.forEach(([a, b]) => { tx.beginPath(); tx.moveTo(N[a][0] * w, N[a][1] * h); tx.lineTo(N[b][0] * w, N[b][1] * h); tx.stroke() });
+                if (run && Math.random() < .12) P.push({ e: E[Math.random() * E.length | 0], t: 0, r: Math.random() < .15, d: Math.random() < .5 });
+                for (let i = P.length - 1; i >= 0; i--) { const p = P[i], [a, b] = p.d ? p.e : [p.e[1], p.e[0]]; p.t += .014; if (p.t > 1) { P.splice(i, 1); continue } tx.fillStyle = p.r ? '#ff3b5c' : '#00ff88'; tx.shadowBlur = 10 * dpr; tx.shadowColor = tx.fillStyle; tx.beginPath(); tx.arc((N[a][0] + (N[b][0] - N[a][0]) * p.t) * w, (N[a][1] + (N[b][1] - N[a][1]) * p.t) * h, 3 * dpr, 0, 7); tx.fill() }
+                tx.shadowBlur = 0; tx.font = 11 * dpr * k + 'px monospace'; tx.textAlign = 'center'; N.forEach(n => { tx.fillStyle = '#000'; tx.strokeStyle = '#00ff88'; tx.beginPath(); tx.arc(n[0] * w, n[1] * h, 16 * dpr * k, 0, 7); tx.fill(); tx.stroke(); tx.fillStyle = '#00ff88'; tx.fillText(n[2], n[0] * w, n[1] * h + 4 * dpr) });
+                const gw = G.width, gh = G.height; gx.clearRect(0, 0, gw, gh); gx.beginPath(); gd.forEach((v, i) => { const X = i / (gd.length - 1) * gw, Y = gh - v / 100 * gh; i ? gx.lineTo(X, Y) : gx.moveTo(X, Y) }); gx.strokeStyle = '#00c8ff'; gx.lineWidth = 2 * dpr; gx.stroke(); gx.lineTo(gw, gh); gx.lineTo(0, gh); gx.fillStyle = 'rgba(0,200,255,.12)'; gx.fill()
+            }
+            function loop() { if (run) { draw(); requestAnimationFrame(loop) } }
+            rs(); new ResizeObserver(() => { rs(); draw() }).observe(T); new ResizeObserver(() => { rs(); draw() }).observe(G); alert(); alert(); alert(); draw();
+            if (RM) return;
+            new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !run) { run = true; loop() } else if (!v) run = false }).observe(T);
+            setInterval(() => { if (run) { gd.push(Math.max(5, Math.min(95, gd[gd.length - 1] + (Math.random() - .5) * 22))); gd.shift() } }, 600); setInterval(() => { if (run) alert() }, 2600)
+        })();
+        // resume + form
+        const RB = '';
+        $('#resume').addEventListener('click', async e => { if (!RB) return; e.preventDefault(); const t = $('#toast'); try { const d = window.claude && await window.claude.use('downloads'); if (!d) { t.textContent = 'Download isn’t available in this view. Open the page in a normal browser tab to get the PDF.'; return } const b = atob(RB), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++)u[i] = b.charCodeAt(i); await d.save({ filename: 'Saksham_Karn_Resume.pdf', data: u }); t.textContent = 'Resume PDF ready.' } catch (x) { t.textContent = x && x.code == 'declined' ? 'Download cancelled.' : 'Download failed. Please try again.' } });
+        $('#cf').addEventListener('submit', e => {
+            e.preventDefault(); const n = $('#fn').value.trim(), m = $('#fe').value.trim(), b = $('#fm').value.trim();
+            const en = n.length < 2 ? 'Please enter your name.' : '', ee = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) ? '' : 'Please enter a valid email.', em = b.length < 10 ? 'Message should be at least 10 characters.' : '';
+            $('#en').textContent = en; $('#ee').textContent = ee; $('#em').textContent = em; if (en || ee || em) return;
+            if ($('#hp').value) return; if (FORM_ENDPOINT) { $('#fs').textContent = 'Sending…'; fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: n, email: m, message: b }) }).then(r => { $('#fs').textContent = r.ok ? 'Message sent. Thank you!' : 'Could not send. Please email me directly.'; if (r.ok) e.target.reset() }).catch(() => { $('#fs').textContent = 'Could not send. Please email me directly.' }); return }
+            $('#fs').textContent = 'Opening your email app…'; location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Portfolio message from ' + n) + '&body=' + encodeURIComponent(b + '\n\nReply to: ' + m)
+        });
 
+        // scroll progress, cursor spotlight, card glow, photo tilt
+        (function () {
+            const sp = $('#sp'), fine = matchMedia('(pointer:fine)').matches; let tk = 0;
+            addEventListener('scroll', () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; const m = document.documentElement.scrollHeight - innerHeight; sp.style.width = (m > 0 ? scrollY / m * 100 : 0) + '%' }) }, { passive: true });
+            window.__m = { x: -999, y: -999 };
+            addEventListener('pointermove', e => { window.__m = { x: e.clientX, y: e.clientY }; if (fine) { const s = document.body.style; s.setProperty('--mx', e.clientX + 'px'); s.setProperty('--my', e.clientY + 'px') } const c = e.target.closest && e.target.closest('.card'); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--px', e.clientX - r.left + 'px'); c.style.setProperty('--py', e.clientY - r.top + 'px') } }, { passive: true });
+            const ph = $('.photo'); if (ph && fine && !RM) { ph.addEventListener('pointermove', e => { const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; ph.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)` }); ph.addEventListener('pointerleave', () => { ph.style.transform = '' }) }
+        })();
+        // SOC triage game (all scenarios fictional)
+        const TG = [['ALERT-1 · auth.log [SIM]', '47 failed SSH logins for “root” from one external IP in 2 minutes, followed by 1 successful login from the same IP.', 'esc', 'Escalate. A success right after a burst of failures suggests the brute force worked. Contain and escalate; don’t close it.'],
+        ['ALERT-2 · auth.log [SIM]', '1 failed login for user “priya” from her usual office IP at 09:02, right after a scheduled password reset. No other events.', 'ben', 'Benign. A single failure from a known IP after a reset is expected. Document it and move on.'],
+        ['ALERT-3 · DNS log [SIM]', 'One workstation looks up long random-looking domains every 30 seconds, all returning NXDOMAIN, starting at 3 AM.', 'inv', 'Investigate. Regular, high-entropy lookups can indicate beaconing or DGA malware. Gather evidence (process, user, other hosts) before deciding to escalate.'],
+        ['ALERT-4 · IDS [SIM]', 'Port scan from 10.0.0.50, the documented vulnerability scanner, during its approved weekly scan window.', 'ben', 'Benign. Confirm against the change calendar and asset list, then close with a note.']];
+        (function () {
+            const B = [['ben', 'Benign'], ['inv', 'Investigate'], ['esc', 'Escalate']], S = $('#tgs'), T = $('#tgt'), D = $('#tgd'), Bt = $('#tgb'), F = $('#tgf'), P = $('#tgp'); let i = 0, sc = 0, tm, left;
+            function show() {
+                clearInterval(tm); F.textContent = '';
+                if (i >= TG.length) { if (sc == TG.length && window.flag) window.flag('triage'); T.textContent = 'Shift complete: ' + sc + '/' + TG.length + ' triaged correctly'; D.textContent = sc == TG.length ? 'Sharp work. Real triage also means documenting evidence, which is what I practise in my Wazuh home lab.' : 'Good effort. Every analyst learns these patterns with practice, which is what my home lab is for.'; S.textContent = ''; P.style.width = '100%'; Bt.innerHTML = '<button class="btn">Play again</button>'; Bt.firstChild.onclick = () => { i = sc = 0; show() }; return }
+                const a = TG[i], tag = () => a[0] + ' · ' + (i + 1) + '/' + TG.length + (RM ? '' : ' · time left: ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')); left = 60; S.textContent = tag(); T.textContent = 'Triage this alert'; D.textContent = a[1]; P.style.width = i / TG.length * 100 + '%';
+                Bt.innerHTML = B.map(b => `<button class="btn alt" data-k="${b[0]}">${b[1]}</button>`).join(''); Bt.querySelectorAll('button').forEach(b => b.onclick = () => ans(b.dataset.k));
+                if (!RM) tm = setInterval(() => { left--; S.textContent = tag(); if (left <= 0) ans(null) }, 1000)
+            }
+            function ans(k) { clearInterval(tm); const a = TG[i], ok = k == a[2]; if (ok) sc++; F.textContent = (k === null ? 'Time’s up. ' : ok ? 'Correct. ' : 'Not quite. ') + a[3]; F.style.color = ok ? 'var(--g)' : 'var(--r)'; Bt.innerHTML = '<button class="btn">' + (i < TG.length - 1 ? 'Next alert' : 'See result') + '</button>'; Bt.firstChild.onclick = () => { i++; show() }; Bt.firstChild.focus() }
+            show()
+        })();
 
-    <!-- Main JavaScript -->
-    <script src="script.js"></script>
+        // sound (off by default)
+        let SND = false, AC; function tick(hi) { if (!SND) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = hi ? 1400 : 900; g.gain.value = .03; o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + .04) } catch (e) { } }
+        $('#snd').onclick = e => { SND = !SND; e.target.setAttribute('aria-pressed', SND); e.target.textContent = SND ? 'Sound on' : 'Sound off'; tick() };
+        // themes + recruiter mode
+        const dock = $('#dock'); function setTh(v, go) { document.body.dataset.th = v; window.__g = { '': '#00ff88', cyan: '#00c8ff', blue: '#4da3ff', light: '#00ff88' }[v]; try { localStorage.setItem('th', v) } catch (e) { } dock.querySelectorAll('[data-tb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tb == v)); if (go) scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }) }
+        document.addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (b) setTh(b.dataset.tb, b.id != 'x' && !dock.contains(b)); const v = e.target.closest('.ev'); if (v) { const el = document.getElementById(v.dataset.ev); if (el) { el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200) } } });
+        $('#recdl').onclick = () => $('#resume').click();
+        let sv = ''; try { sv = localStorage.getItem('th') || '' } catch (e) { } setTh(['', 'cyan', 'blue', 'light'].includes(sv) ? sv : '', false);
+        // intro
+        (function () {
+            const el = $('#intro'); let seen = 0; try { seen = sessionStorage.getItem('si') } catch (e) { } if (seen || RM) { el.remove(); return }
+            const ln = ['> AUTHENTICATING VISITOR...', '> SECURE CHANNEL ESTABLISHED', '> WELCOME TO SAKSHAM KARN’S TERMINAL'], p = $('#ip'); let k = 0;
+            const done = () => { el.classList.add('off'); setTimeout(() => el.remove(), 500); try { sessionStorage.setItem('si', '1') } catch (e) { } };
+            $('#skip').onclick = done; setTimeout(done, 3600); const iv = setInterval(() => { if (k < ln.length) p.textContent += ln[k++] + '\n'; else clearInterval(iv) }, 700); $('#skip').focus()
+        })();
+        // hidden flags
+        (function () {
+            const F = new Set(), H = $('#hud'), N = 5; try { JSON.parse(localStorage.getItem('fl') || '[]').forEach(k => F.add(k)) } catch (e) { }
+            function ui() { if (!F.size) return; H.style.display = 'block'; H.innerHTML = F.size >= N ? '★ ALL 5 FLAGS CAPTURED · <a href="#contact">Let’s talk →</a>' : 'FLAGS ' + F.size + '/' + N }
+            window.flag = k => { if (F.has(k)) return; F.add(k); try { localStorage.setItem('fl', JSON.stringify([...F])) } catch (e) { } ui(); tick(1) }; ui();
+            $('.photo figcaption').addEventListener('click', () => flag('badge')); $('#fg').onclick = () => flag('footer');
+            const K = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let ki = 0; addEventListener('keydown', e => { ki = e.key == K[ki] ? ki + 1 : (e.key == K[0] ? 1 : 0); if (ki == K.length) { ki = 0; flag('konami') } })
+        })();
+        // Wazuh case study
+        (function () {
+            const A = [['Monitored endpoints', 'Systems whose logs and events (for example authentication logs) are collected and sent to the Wazuh manager.'], ['Wazuh manager', 'Receives and decodes events, applies detection rules and raises alerts that carry a rule description and a severity level.'], ['Wazuh indexer', 'Stores and indexes alerts and events so they can be searched and filtered.'], ['Wazuh dashboard', 'The analyst view. I review alert details such as rule descriptions, severity, usernames, source IPs and authentication results.'], ['My triage workflow', 'Examine the evidence, classify the alert, document findings without assuming unverified facts, and write a structured incident report. I did this with alerts including Rule ID 19007.']], G = $('#arch'), D = $('#archd');
+            G.innerHTML = A.map((a, k) => (k ? '<i aria-hidden="true">→</i>' : '') + `<button class="n" aria-pressed="false" data-k="${k}">${h(a[0])}</button>`).join('');
+            const sel = k => { G.querySelectorAll('.n').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k)); D.textContent = A[k][1] }; G.onclick = e => { const b = e.target.closest('.n'); if (b) sel(+b.dataset.k) }; sel(0);
+            $('#shots').innerHTML = SHOTS.map(s => `<img src="${h(s)}" alt="Wazuh home lab screenshot" loading="lazy">`).join('');
+            if (REPORT_URL) $('#rep').innerHTML = `<div class="btns"><a class="btn alt" href="${h(REPORT_URL)}" target="_blank" rel="noopener noreferrer">View sanitised sample triage report</a></div>`
+        })();
+        // recommendations (only real ones)
+        if (RECS.length) { $('#recG').innerHTML = RECS.map(r => `<div class="card"><p>“${h(r.text)}”</p><p class="meta">${h(r.name)} · ${h(r.role)}</p></div>`).join(''); $('#recs').hidden = false }
+        // awareness + challenges
+        const M = ['T1110 Brute Force', 'T1046 Network Service Discovery', 'T1566 Phishing'];
+        const QZ = {
+            'Phishing check': [['Email from “IT-Support@micr0soft-helpdesk.com”: “Your mailbox is full. Verify your password within 1 hour or lose access.” The link goes to an unrelated website.', ['Phishing', 'Legitimate'], 0, 'Phishing: lookalike sender domain, artificial urgency and a password request through an unrelated link.'], ['A calendar invite from a colleague you know, for a meeting already on your team’s shared calendar, with no links or attachments.', ['Phishing', 'Legitimate'], 1, 'Likely legitimate: known sender, expected context, nothing suspicious. If unsure, confirm through another channel.'], ['An SMS from an unknown number: “Your parcel is held. Pay a small customs fee” with a shortened link.', ['Phishing', 'Legitimate'], 0, 'Phishing (smishing): unexpected message, pressure to pay and a hidden destination behind a short link.']],
+            'MITRE ATT&CK': [['An attacker tries many passwords against one account.', M, 0, 'T1110 Brute Force.'], ['An attacker scans a network to discover which services are open.', M, 1, 'T1046 Network Service Discovery.'], ['A deceptive email tricks a user into opening a harmful link or attachment.', M, 2, 'T1566 Phishing.']],
+            'Log anomaly': [['Which log line looks suspicious? A) 09:01 login ok user=amit ip=10.0.0.12  B) 03:12 login ok user=amit ip=203.0.113.9 (new country)  C) 09:05 logout user=amit', ['A', 'B', 'C'], 1, 'B: a login at an unusual hour from an unfamiliar external IP. Worth verifying with the user.'], ['Which request suggests SQL injection? A) GET /products?id=12  B) GET /products?id=12\' OR \'1\'=\'1  C) GET /about', ['A', 'B', 'C'], 1, 'B: the quote and OR \'1\'=\'1 are classic injection probes.'], ['Which suggests data exfiltration? A) a 2 MB download in office hours  B) a 4 GB upload to an unknown external server at 2 AM  C) a small DNS query', ['A', 'B', 'C'], 1, 'B: a large, off-hours upload to an unfamiliar destination.']]
+        };
+        (function () {
+            const tabs = Object.keys(QZ).concat(['Password check']), tb = $('#ctabs'), cq = $('#cq'); let cur = 0, i = 0, sc = 0;
+            tb.innerHTML = tabs.map((n, k) => `<button class="btn alt" role="tab" data-k="${k}">${n}</button>`).join('');
+            tb.onclick = e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.k; i = sc = 0; go() } };
+            function go() {
+                tb.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', k == cur)); if (cur == tabs.length - 1) return pw();
+                const Q = QZ[tabs[cur]]; if (i >= Q.length) { cq.innerHTML = `<h3>Done: ${sc}/${Q.length} correct</h3><button class="btn" id="cr">Play again</button>`; $('#cr').onclick = () => { i = sc = 0; go() }; return }
+                const q = Q[i]; cq.innerHTML = `<p class="meta">${i + 1}/${Q.length}</p><p style="font-size:17px">${h(q[0])}</p><div class="btns" id="co">${q[1].map((o, k) => `<button class="btn alt" data-k="${k}">${h(o)}</button>`).join('')}</div><p id="cfb" role="status"></p>`;
+                cq.querySelectorAll('#co button').forEach(b => b.onclick = () => { const ok = +b.dataset.k == q[2]; if (ok) sc++; cq.querySelectorAll('#co button').forEach(x => x.disabled = true); const f = $('#cfb'); f.style.color = ok ? 'var(--g)' : 'var(--r)'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + q[3]; const n = document.createElement('button'); n.className = 'btn'; n.textContent = i < Q.length - 1 ? 'Next' : 'See result'; n.onclick = () => { i++; go() }; f.after(n); n.focus() })
+            }
+            function pw() {
+                cq.innerHTML = `<label for="pwi">Type a made-up password to test. It is checked only in your browser. Never type a real one.</label><input class="f" id="pwi" type="text" autocomplete="off"><div class="bar2"><i id="pwb"></i></div><p id="pwt" class="meta" role="status"></p>`;
+                $('#pwi').oninput = e => { const v = e.target.value, pool = (/[a-z]/.test(v) ? 26 : 0) + (/[A-Z]/.test(v) ? 26 : 0) + (/\d/.test(v) ? 10 : 0) + (/[^\w]/.test(v) ? 32 : 0), bits = v.length * Math.log2(pool || 1), bad = /password|qwerty|1234|letmein/i.test(v), s = bad ? Math.min(15, bits) : bits; $('#pwb').style.width = Math.min(100, s / 80 * 100) + '%'; $('#pwt').textContent = !v ? '' : bad ? 'Contains a very common pattern. Attackers try these first.' : s < 40 ? 'Weak: this could be guessed quickly. Add length.' : s < 65 ? 'Okay, but longer is better.' : 'Strong. A long passphrase of random words is easy to remember and hard to guess.' }
+            }
+            go()
+        })();
 
+        // Nmap simulator: fictional lab hosts only, never any network traffic
+        (function () {
+            const LAB = { '192.0.2.10': ['web01.lab.sim', [[22, 'ssh', 'OpenSSH (simulated)'], [80, 'http', 'nginx (simulated)'], [443, 'https', 'nginx (simulated)']]], '192.0.2.20': ['db01.lab.sim', [[22, 'ssh', 'OpenSSH (simulated)'], [3306, 'mysql', 'MySQL (simulated)']]], '198.51.100.5': ['iot01.lab.sim', [[23, 'telnet', 'BusyBox telnetd (simulated)'], [80, 'http', 'embedded httpd (simulated)']]] }, NM = {}; Object.keys(LAB).forEach(k => NM[LAB[k][0]] = k);
+            const EX = ['nmap 192.0.2.10', 'nmap -sV 192.0.2.10', 'nmap -sV -p 22,3306 db01.lab.sim', 'nmap -Pn 198.51.100.5'], O = $('#nout'), I = $('#ncmd'), R = $('#nrun'); let busy = false;
+            $('#nex').innerHTML = EX.map(c => `<button class="tag" type="button">${c}</button>`).join(''); $('#nex').onclick = e => { const b = e.target.closest('button'); if (b) { I.value = b.textContent; run() } };
+            async function run() {
+                if (busy) return; const raw = I.value.trim().slice(0, 120), tk = raw.split(/\s+/); let L, sv = false, rs = null, tg = null, err = '';
+                if (tk[0] != 'nmap') err = 'Only the nmap command is supported here.';
+                for (let k = 1; k < tk.length && !err; k++) { const a = tk[k]; if (a == '-sV') sv = true; else if (a == '-Pn') continue; else if (a == '-p') { const v = tk[++k] || ''; rs = []; v.split(',').forEach(x => { const m = x.match(/^(\d{1,5})(?:-(\d{1,5}))?$/); if (m) rs.push([+m[1], +(m[2] || m[1])]) }); if (!rs.length) err = 'Invalid port list.' } else if (a[0] == '-') err = 'Unsupported option. This simulator supports -sV, -Pn and -p.'; else tg = a.toLowerCase() }
+                if (!err && !tg) err = 'No target specified.';
+                const ip = tg && (LAB[tg] ? tg : NM[tg]);
+                if (!err && !ip) err = 'REFUSED: this is not a simulator lab host. This tool never sends traffic to real systems' + (/sakshamkarn|graphy/.test(tg) ? ', and my own website is off limits too' : '') + '. Scanning systems you do not own or have written permission to test is illegal. Try 192.0.2.10, 192.0.2.20, 198.51.100.5 or web01.lab.sim.';
+                if (err) L = ['$ ' + raw, err]; else {
+                    const [name, pl] = LAB[ip], sh = pl.filter(p => !rs || rs.some(r => p[0] >= r[0] && p[0] <= r[1])), tot = rs ? rs.reduce((s, r) => s + Math.max(0, r[1] - r[0] + 1), 0) : 1000;
+                    L = ['$ ' + raw, 'Starting simulated Nmap scan at ' + new Date().toLocaleTimeString() + ' [SIMULATED]', 'Nmap scan report for ' + name + ' (' + ip + ')', 'Host is up (0.002s latency).', 'Not shown: ' + Math.max(0, tot - sh.length) + ' closed tcp ports', 'PORT'.padEnd(10) + 'STATE SERVICE' + (sv ? '  VERSION' : '')].concat(sh.map(p => (p[0] + '/tcp').padEnd(10) + 'open  ' + p[1].padEnd(8) + (sv ? p[2] : '')), ['', 'Nmap done: 1 IP address (1 host up) scanned in 1.42 seconds [SIMULATED DATA, no packets were sent]'])
+                }
+                busy = true; R.disabled = true; O.textContent = ''; for (const l of L) { O.textContent += l + '\n'; O.scrollTop = O.scrollHeight; if (!RM) await sleep(140) } busy = false; R.disabled = false
+            }
+            R.onclick = run; I.addEventListener('keydown', e => { if (e.key == 'Enter') run() })
+        })();
+        // polite, dismissible exit prompt (desktop only, once per session, never blocks leaving)
+        (function () {
+            const B = $('#bye'); let shown = 0, last = null; const t0 = Date.now(); try { shown = sessionStorage.getItem('bye') } catch (e) { }
+            const mark = () => { shown = 1; try { sessionStorage.setItem('bye', '1') } catch (e) { } }; $('#resume').addEventListener('click', mark);
+            const close = () => { B.hidden = true; if (last) last.focus() };
+            document.addEventListener('mouseout', e => { if (shown || e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 15000 || !matchMedia('(pointer:fine)').matches) return; mark(); last = document.activeElement; B.hidden = false; $('#byedl').focus() });
+            $('#byex').onclick = close; B.addEventListener('click', e => { if (e.target == B) close() }); addEventListener('keydown', e => { if (e.key == 'Escape' && !B.hidden) close() });
+            $('#byedl').onclick = () => { $('#resume').click(); close() }
+        })();
+    </script>
 </body>
 
 </html>
