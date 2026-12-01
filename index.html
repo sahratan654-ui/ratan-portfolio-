@@ -4,20 +4,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>SAKSHAM KARN | CYBER DEFENSE TERMINAL</title>
+    <title>RATAN PRAKASH SAH | CYBER DEFENSE TERMINAL</title>
     <meta name="description"
-        content="Portfolio of Saksham Karn: cybersecurity enthusiast, ethical hacker and aspiring SOC analyst. Final-year BCA student based in Bengaluru, India.">
-    <meta name="author" content="Saksham Karn">
+        content="Portfolio of Ratan Prakash Sah: Cybersecurity Enthusiast, BIT Student, and aspiring SOC Analyst based in Nepal.">
+    <meta name="author" content="Ratan Prakash Sah">
     <meta name="theme-color" content="#000000">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="SAKSHAM KARN | CYBER DEFENSE TERMINAL">
+    <meta property="og:title" content="RATAN PRAKASH SAH | CYBERSECURITY PORTFOLIO">
     <meta property="og:description"
-        content="Defending the digital world, one vulnerability at a time. Cybersecurity portfolio of Saksham Karn.">
+       content="Cybersecurity Enthusiast | BIT Student | Aspiring SOC Analyst | Nepal">
     <meta name="twitter:card" content="summary_large_image">
-    <meta property="og:image" content="https://YOUR-SITE-URL/assets/og-image.png">
-    <meta name="twitter:image" content="https://YOUR-SITE-URL/assets/og-image.png">
-    <meta name="twitter:title" content="SAKSHAM KARN | CYBER DEFENSE TERMINAL">
-    <meta name="twitter:description" content="Cybersecurity enthusiast | Ethical hacker | Aspiring SOC analyst.">
+    <meta property="og:image" content="https://sahratan654-ui.github.io/assets/og-image.png">
+    <meta name="twitter:image" content="https://sahratan654-ui.github.io/assets/og-image.png">
+    <meta name="twitter:title" content="RATAN PRAKASH SAH | CYBERSECURITY PORTFOLIO">
+    <meta name="twitter:description" content="Cybersecurity enthusiast | BIT Student | Aspiring SOC analyst | Nepal.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
@@ -672,7 +672,8 @@
 
         @media(max-width:1180px) {
             #burger {
-                display: block
+                display: block;
+                margin-left: 12px;
             }
 
             nav ul {
@@ -835,8 +836,16 @@
             padding: 8px 12px;
             border-radius: 6px;
             font: inherit;
-            cursor: pointer
-        }
+            cursor: pointer;
+            min-width: 65px;
+            text-align: center;
+
+        }        
+        
+
+        
+
+
 
         .bar2 {
             height: 4px;
@@ -1103,6 +1112,24 @@
             color-scheme: light
         }
 
+
+
+        /* ===== DARK MODE ===== */
+        body[data-th="dark"] {
+            --g: #00ff88;
+            --c: #00c8ff;
+            --r: #ff3b5c;
+            --bg: #050505;
+            --tx: #e5f5ee;
+            --mut: #91aa9d;
+            --ln: rgba(0, 255, 136, .25);
+            --card: rgba(10, 20, 16, .95);
+            background: #050505;
+            color: var(--tx);
+            color-scheme: dark;
+}
+
+
         body[data-th=light]::before {
             background: #f3f7f4
         }
@@ -1150,37 +1177,46 @@
             display: block
         }
 
+                /* Theme dropdown */
         #dock {
-            position: fixed;
-            left: 10px;
-            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-            z-index: 80;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            background: rgba(0, 0, 0, .85);
-            border: 1px solid var(--ln);
-            border-radius: 10px;
-            padding: 5px;
+            display: none;
+            position: absolute;
+            left: auto;
+            bottom: auto;
+            top: calc(100% + 8px);
+            right: 0;
+            z-index: 10001;
+            min-width: 140px;
+            max-width: 180px;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            gap: 6px;
+            padding: 8px;
+            background: #050505;
+            border: 1px solid var(--g);
+            border-radius: 8px;
             backdrop-filter: blur(8px);
-            max-width: calc(100% - 20px)
+        }
+
+        #dock.open {
+            display: flex;
         }
 
         #dock button {
-            background: none;
-            border: 1px solid transparent;
-            color: var(--tx);
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--ln);
+            color: var(--g);
             font: 11px 'JetBrains Mono', monospace;
-            padding: 5px 8px;
+            padding: 8px;
             border-radius: 6px;
-            cursor: pointer
+            cursor: pointer;
         }
 
-        #dock button[aria-pressed=true] {
+        #dock button[aria-pressed="true"] {
             border-color: var(--g);
-            color: var(--g)
+            color: var(--g);
         }
-
         #hud {
             position: fixed;
             right: 10px;
@@ -1372,6 +1408,9 @@
             scrollbar-gutter: stable
         }
 
+
+        
+
         .bar {
             width: min(98%, 1800px)
         }
@@ -1485,8 +1524,342 @@
                 transform: none
             }
         }
+
+
+        .appointment-popup{display:none;position:fixed;inset:0;z-index:99999;background:#000c;align-items:center;justify-content:center;padding:20px}
+        .appointment-popup.show{display:flex}
+        .appointment-popup-card{background:#050505;border:1px solid var(--g);padding:30px;border-radius:15px;text-align:center;max-width:400px}
+        .appointment-popup-card h2{color:var(--g)}
+
+         
+    /* ===== CERTIFICATE CARDS ===== */
+    .cert-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow: hidden;
+    }
+
+    .cert-preview {
+        width: 100%;
+        height: 210px;
+        object-fit: contain;
+        background: rgba(0, 200, 255, 0.04);
+        border: 1px solid rgba(0, 255, 136, 0.15);
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .cert-info h3 {
+        color: var(--g);
+        margin: 12px 0 8px;
+    }
+
+    .cert-info .meta {
+        margin-bottom: 14px;
+    }
+
+    .cert-view {
+        cursor: pointer;
+    }
+
+    /* ===== CERTIFICATE POPUP ===== */
+    .cert-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(8px);
+    }
+
+    .cert-modal.show {
+        display: flex;
+    }
+
+    .cert-modal-box {
+        position: relative;
+        width: min(750px, 100%);
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 25px;
+        background: var(--bg);
+        border: 1px solid var(--g);
+        border-radius: 16px;
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+    }
+
+    .cert-modal-box h2 {
+        color: var(--g);
+        padding-right: 35px;
+        margin-bottom: 20px;
+    }
+
+    .cert-modal-box > img {
+        display: block;
+        width: 100%;
+        max-height: 420px;
+        object-fit: contain;
+        background: #050505;
+        border: 1px solid rgba(0, 200, 255, 0.3);
+        border-radius: 10px;
+    }
+
+    .cert-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        color: var(--g);
+        background: transparent;
+        border: 1px solid var(--g);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .cert-modal-info {
+        margin-top: 20px;
+        line-height: 1.8;
+    }
+
+    .cert-modal-info strong {
+        color: var(--c);
+    }
+
+    .cert-modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .cert-modal-actions a {
+        display: inline-block;
+        padding: 11px 16px;
+        color: var(--g);
+        text-decoration: none;
+        border: 1px solid var(--g);
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .cert-modal-actions a:hover {
+        color: #000;
+        background: var(--g);
+        box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+    }
+
+    @media (max-width: 600px) {
+        .cert-modal-box {
+            padding: 18px;
+        }
+
+        .cert-preview {
+            height: 170px;
+        }
+    }
+
+
+
+
+
+
+    /* ===== PROJECT DETAILS POPUP ===== */
+    .project-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(8px);
+    }
+
+    .project-modal.show {
+        display: flex;
+    }
+
+    .project-modal-box {
+        position: relative;
+        width: min(750px, 100%);
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 25px;
+        background: var(--bg);
+        border: 1px solid var(--g);
+        border-radius: 16px;
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+    }
+
+    .project-modal-box h2 {
+        color: var(--g);
+        padding-right: 35px;
+        margin-bottom: 20px;
+    }
+
+    .project-modal-box > img {
+        display: block;
+        width: 100%;
+        max-height: 350px;
+        object-fit: contain;
+        background: #050505;
+        border: 1px solid rgba(0, 200, 255, 0.3);
+        border-radius: 10px;
+    }
+
+    .project-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        color: var(--g);
+        background: transparent;
+        border: 1px solid var(--g);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .project-modal-info {
+        margin-top: 20px;
+        line-height: 1.8;
+    }
+
+    .project-modal-info h3 {
+        color: var(--c);
+        margin-top: 18px;
+    }
+
+    .project-modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .project-modal-actions a {
+        padding: 11px 16px;
+        color: var(--g);
+        text-decoration: none;
+        border: 1px solid var(--g);
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .project-modal-actions a:hover {
+        color: #000;
+        background: var(--g);
+    }
+
+    @media (max-width: 600px) {
+        .project-modal-box {
+            padding: 18px;
+        }
+    }
+
+
+
+
+
+
+        /* ===== THEME DROPDOWN ===== */
+    .theme-menu {
+        position: fixed;
+        top: 12px;
+        right: 145px;
+        z-index: 10000;
+    }
+#themeToggle {
+    width: 68px;
+    height: 44px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    color: var(--g);
+    background: #050505;
+    border: 1px solid var(--ln);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+}
+
+    #dock {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 130px;
+        padding: 8px;
+        flex-direction: column;
+        gap: 6px;
+        background: #050505;
+        border: 1px solid var(--g);
+        border-radius: 8px;
+        box-shadow: 0 0 15px rgba(0, 255, 136, .2);
+    }
+
+    #dock.open {
+        display: flex;
+    }
+
+    #dock button {
+        width: 100%;
+        padding: 8px;
+        color: var(--g);
+        background: transparent;
+        border: 1px solid var(--ln);
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    #dock button:hover,
+    #dock button[aria-pressed="true"] {
+        background: rgba(0, 255, 136, .12);
+    }
+
+    @media (max-width: 600px) {
+        .theme-menu {
+            right: 105px;
+            top: 12px;
+        }
+    }
+
+
+
+
+            /* Hide navbar and theme during popups */
+    body.modal-view header {
+        visibility: hidden;
+    }
+
+    body.modal-view .theme-menu {
+    display: none !important;
+    }
+
+
+
+        .theme-menu {
+        display: none;
+    }
+
+    .theme-menu.intro-done {
+        display: block;
+    }
+
+    body.modal-view .theme-menu {
+        display: none !important;
+    }
+
     </style>
 </head>
+
+
 
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -1495,14 +1868,29 @@
     <div id="intro" role="dialog" aria-label="Welcome">
         <pre id="ip"></pre><button class="btn" id="skip">Skip ▸</button>
     </div>
-    <div id="dock" role="group" aria-label="Theme and sound"><button data-tb="">Matrix</button><button
-            data-tb="cyan">Cyan</button><button data-tb="blue">Blue</button><button
-            data-tb="light">Recruiter</button><button id="snd" aria-pressed="false">Sound off</button></div>
+
+
+
+   <div class="theme-menu">
+    <button id="themeToggle" type="button"
+            aria-expanded="false" aria-controls="dock">
+        THEME
+    </button>
+
+    <div id="dock" role="group" aria-label="Theme and sound">
+        <button data-tb="">Matrix</button>
+        <button data-tb="cyan">Cyan</button>
+        <button data-tb="light">Recruiter</button>
+        <button data-tb="dark">Dark</button>
+        <button id="snd" aria-pressed="false">Sound off</button>
+    </div>
+</div>
+
     <div id="hud" role="status"></div>
     <div id="bye" role="dialog" aria-modal="true" aria-labelledby="byet" hidden>
         <div class="card">
             <h3 id="byet">Before you go…</h3>
-            <p>If my profile looks like a fit, you are welcome to take my resume with you. No pressure.</p>
+            <p>Explore my cybersecurity journey, technical skills, projects and experience. Feel free to download my resume.</p>
             <div class="btns"><button class="btn" id="byedl">Download Resume</button><button class="btn alt"
                     id="byex">No thanks</button></div>
         </div>
@@ -1510,14 +1898,14 @@
     <canvas id="rain" aria-hidden="true"></canvas>
     <div class="grid" aria-hidden="true"></div><canvas id="web" aria-hidden="true"></canvas>
     <header>
-        <div class="bar"><a class="logo" href="#home">SAKSHAM KARN | ETHICAL HACKER | WEB SECURITY | DEFENSIVE TEAM </a>
+        <div class="bar"><a class="logo" href="#home">RATAN.SEC | CYBERSECURITY | SOC ANALYST </a>
             <button id="burger" aria-expanded="false" aria-controls="menu">MENU</button>
             <nav aria-label="Primary">
                 <ul id="menu">
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Arsenal</a></li>
                     <li><a href="#experience">Experience</a></li>
-                    <li><a href="#certs">Certs</a></li>
+                    <li><a href="#certifications">Certs</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#terminal">Terminal</a></li>
                     <li><a href="#lab">Lab</a></li>
@@ -1531,14 +1919,13 @@
         <section id="rec" class="wrap">
             <div class="card">
                 <h3>30-second summary</h3>
-                <p><b>Saksham Karn</b> · final-year BCA student (expected 2027) · Bengaluru, India · seeking an
-                    entry-level <b>SOC Analyst L1 / Cybersecurity Analyst</b> role.</p>
+                <p><b>Ratan Prakash Sah</b> · BIT student (2024–2028) · Nepal · aspiring <b>SOC Analyst / Cybersecurity Analyst</b>.</p>
                 <ul>
-                    <li>Cybersecurity Intern at 3J Infotech (Sept–Oct 2026): website vulnerability assessments with Burp
-                        Suite, Nmap and dirsearch, plus remediation support.</li>
-                    <li>Built a Wazuh SIEM/XDR home lab on Docker for alert triage, log analysis and incident reporting.
-                    </li>
-                    <li>Foundations in Linux, TCP/IP, DNS and packet analysis with Wireshark.</li>
+                   <li>BIT student developing practical cybersecurity skills through Linux, networking, Kali Linux and security fundamentals.</li>
+
+                   <li>Working on cybersecurity projects, including TechElite Solutions Secure Authentication System.</li>
+
+                   <li>Building practical experience with cybersecurity tools, home labs, system security and incident response fundamentals.</li>
                 </ul>
                 <div class="btns"><button class="btn" id="recdl">Download Resume</button><a class="btn alt"
                         href="#contact">Contact</a><button class="btn alt" data-tb="">Back to hacker view</button></div>
@@ -1549,27 +1936,24 @@
                 <p class="boot" id="b1" aria-live="polite"></p>
                 <p class="boot w" id="b2"></p>
                 <h1>DEFENDING THE DIGITAL WORLD. <span>ONE VULNERABILITY AT A TIME.</span></h1>
-                <p class="name glitch" data-t="Saksham Karn">Saksham Karn</p>
-                <p class="role">Cybersecurity Enthusiast | Ethical Hacker | Aspiring SOC Analyst</p>
-                <p>I explore vulnerabilities, investigate security issues, analyze network traffic, and develop
-                    practical cybersecurity skills. My mission is to strengthen digital defenses through ethical
-                    hacking, vulnerability assessment, and security operations.</p>
-                <p class="avail"><i></i>Open to entry-level SOC Analyst L1 / Cybersecurity Analyst roles · Based in
-                    Bengaluru, India</p>
+                <p class="name glitch" data-t="Ratan Prakash Sah">Ratan Prakash Sah</p>
+                <p class="role">Cybersecurity Enthusiast | BIT Student | Aspiring SOC Analyst</p>
+                <p>I am a BIT student passionate about cybersecurity, ethical hacking and digital defense. I am developing practical skills in Linux, networking, vulnerability assessment and security operations, with the goal of becoming a professional SOC Analyst.</p>
+                <p class="avail"><i></i>BIT Student | Building a Career in Cybersecurity · Based in Nepal</p>
                 <div class="btns"><a class="btn" href="#skills">Explore My Arsenal</a><a class="btn alt"
                         href="#projects">View Projects</a><a class="btn alt" id="resume"
-                        href="assets/Saksham_Karn_Resume.pdf" download="Saksham_Karn_Resume.pdf">Download Resume</a><a
+                        href="assets/Ratan_Prakash_Sah_Resume.pdf" download="Ratan_Prakash_Sah_Resume.pdf">Download Resume</a><a
                         class="btn alt" href="#contact">Contact Me</a><button class="btn alt" data-tb="light">Recruiter
                         Mode</button></div>
                 <div id="toast" role="status"></div>
             </div>
             <div>
-                <figure class="photo"><img src="assets/saksham-karn.jpg" alt="Portrait of Saksham Karn" width="720"
+                <figure class="photo"><img src="assets/ratan-profile.jpg" alt="Portrait of Ratan Prakash Sah" width="720"
                         height="960" fetchpriority="high">
                     <figcaption>IDENTITY VERIFIED</figcaption>
                 </figure>
                 <div class="win">
-                    <div class="hd"><i class="dot"></i><i class="dot"></i><i class="dot"></i>&nbsp;sk@defense:~</div>
+                    <div class="hd"><i class="dot"></i><i class="dot"></i><i class="dot"></i>&nbsp;&nbsp;ratan@defense:~</div>
                     <pre id="hterm" class="cur" aria-label="Animated terminal"></pre>
                 </div>
             </div>
@@ -1579,21 +1963,17 @@
             <h2 class="t">About Me</h2>
             <p class="sub">Operator profile</p>
             <div class="card">
-                <p>I am Saksham Karn, a final-year BCA student passionate about ethical hacking, cybersecurity, Linux,
-                    web application security, network analysis, and security operations. I am developing practical
-                    skills in vulnerability assessment, threat detection, incident response, and defensive security. I
-                    am looking for opportunities to learn, contribute, and grow in the cybersecurity industry.</p>
+                <p>I am Ratan Prakash Sah, a BIT student passionate about cybersecurity, ethical hacking, Linux, networking, web application security, and digital defense. I am developing practical skills in vulnerability assessment, system security, network analysis, and security operations. My goal is to build a career in cybersecurity, starting as a SOC Analyst and growing into a Security Engineer and Cloud Security Specialist. I enjoy learning through hands-on labs, practical projects, and continuous technical exploration.</p>
             </div>
             <div class="card" style="margin-top:18px">
                 <h3>Education</h3>
-                <p>Bachelor of Computer Applications (BCA)<br><span class="meta">St. George College of Management and
-                        Science · Expected 2027</span></p>
+                <p>Bachelor of Information Technology (BIT)<br><span class="meta">Lincoln International College · 2024–2028</span></p>
             </div>
         </section>
 
         <section id="skills" class="wrap">
             <h2 class="t">Arsenal</h2>
-            <p class="sub">Taken from my resume. Tags with ↗ link to the project or role where I used them.</p>
+            <p class="sub">My cybersecurity skills, tools and technologies.</p>
             <div class="cards" id="skillGrid"></div>
         </section>
 
@@ -1601,44 +1981,101 @@
             <h2 class="t">Experience</h2>
             <p class="sub">Field log</p>
             <div class="tl">
-                <div class="card" id="exp-3j"><span class="st ok">Latest</span>
-                    <h3>Cybersecurity Intern (Associate)</h3>
-                    <p class="meta">3J Infotech Solution Pvt. Ltd. · Bengaluru, Karnataka · September 2026 – October
-                        2026</p>
+                <div class="card" id="exp-3j">
+                    <span class="st ok">Current</span>
+                    <h3>Cybersecurity Student & Practitioner</h3>
+                    <p class="meta">Lincoln International College · BIT · 2024–2028</p>
                     <ul>
-                        <li>Strengthened website security by identifying vulnerabilities through vulnerability
-                            assessments using Burp Suite, Nmap, and dirsearch.</li>
-                        <li>Reduced exposure to potential threats by investigating security findings and helping
-                            remediate identified issues.</li>
-                        <li>Supported day-to-day website security reviews and documented findings.</li>
+                        <li>Developing practical cybersecurity skills through Linux, networking, Kali Linux and security fundamentals.</li>
+                        <li>Practicing vulnerability assessment and web application security in learning environments.</li>
+                        <li>Building hands-on experience through cybersecurity labs and personal projects.</li>
                     </ul>
                 </div>
                 <div class="card" id="exp-mentor">
-                    <h3>Youth Mentor, Cybersecurity and Ethical Hacking Awareness</h3>
-                    <p class="meta">Awareness programs for school and undergraduate law students</p>
-                    <ul>
-                        <li>Delivered cybersecurity awareness and ethical hacking sessions for Class 8, 9 and 10
-                            students and BALLB 1st and 2nd-year students.</li>
-                        <li>Explained basic networking, common cybersecurity risks, digital crimes and online threats in
-                            simple, practical terms.</li>
-                        <li>Introduced ethical hacking fundamentals with emphasis on legal and authorized practices.
-                        </li>
-                    </ul>
-                </div>
+                <h3>Cybersecurity Project Developer</h3>
+                <p class="meta">TechElite Solutions · Academic Project</p>
+                <ul>
+                    <li>Worked on a Secure Authentication System focused on secure login and authentication concepts.</li>
+                    <li>Explored application security and secure authentication practices.</li>
+                    <li>Developing practical project experience while strengthening cybersecurity knowledge.</li>
+                </ul>
+            </div>
             </div>
         </section>
 
-        <section id="certs" class="wrap">
+
+
+
+
+
+
+        <section id="certifications" class="wrap">
             <h2 class="t">Certifications</h2>
-            <p class="sub">Courses and job simulations completed.</p>
+            <p class="sub">Cybersecurity training, certifications and completed courses.</p>
             <div class="cards" id="certGrid"></div>
         </section>
 
         <section id="projects" class="wrap">
             <h2 class="t">Projects</h2>
-            <p class="sub">Projects from my resume, each described in full.</p>
+            <p class="sub">Cybersecurity and technology projects I have worked on.</p>
             <div class="cards" id="pjGrid"></div>
         </section>
+
+
+
+
+
+
+
+        <!-- Certificate Details Popup -->
+        <div class="cert-modal" id="certModal">
+            <div class="cert-modal-box">
+                <button class="cert-close" id="certClose" type="button">✕</button>
+
+                <h2 id="certModalTitle">Certificate Details</h2>
+
+                <img id="certModalImage" src="" alt="Certificate">
+
+                <div class="cert-modal-info">
+                    <span class="st ok" id="certModalAchievement"></span>
+                    <p><strong>Institution:</strong> <span id="certModalInstitution"></span></p>
+                    <p><strong>Date:</strong> <span id="certModalDate"></span></p>
+                    <p><strong>Duration:</strong> <span id="certModalDuration"></span></p>
+                    <p id="certModalDescription"></p>
+                </div>
+
+                <div class="cert-modal-actions">
+                    <a id="certOpenFull" href="" target="_blank" rel="noopener noreferrer">Open Full Size ↗</a>
+                    <a id="certDownload" href="" download>Download Certificate ↓</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- PROJECT DETAILS POPUP -->
+        <div class="project-modal" id="projectModal">
+            <div class="project-modal-box">
+                <button class="project-close" id="projectClose" type="button">✕</button>
+
+                <h2 id="projectModalTitle">Project Details</h2>
+                <img id="projectModalImage" src="" alt="Project">
+
+                <div class="project-modal-info">
+                    <span class="st pl" id="projectModalType"></span>
+                    <p id="projectModalDescription"></p>
+                    <p id="projectModalDetails"></p>
+                    <h3>Technologies & Skills</h3>
+                    <div class="tg" id="projectModalTags"></div>
+                </div>
+
+                <div class="project-modal-actions">
+                    <a id="projectOpenImage" href="" target="_blank" rel="noopener noreferrer">View Full Image ↗</a>
+                    <a id="projectDownload" href="" download hidden>Download Project ↓</a>
+                </div>
+            </div>
+        </div>
+
 
         <section id="terminal" class="wrap rv">
             <h2 class="t">Interactive Terminal</h2>
@@ -1731,83 +2168,382 @@
             <div class="contact">
                 <div class="card soc">
                     <h3>Connect</h3>
-                    <a class="btn alt" href="mailto:rickeykrn@gmail.com">Email · rickeykrn@gmail.com</a>
-                    <a class="btn alt" href="https://github.com/karnarickey" target="_blank"
-                        rel="noopener noreferrer">GitHub · karnarickey</a>
-                    <a class="btn alt" href="https://www.linkedin.com/in/saksham-karn-13502135b/" target="_blank"
-                        rel="noopener noreferrer">LinkedIn · Saksham Karn</a>
+                    <a class="btn alt" href="mailto:sahratan654@gmail.com">Email · sahratan654@gmail.com</a>
+                    <a class="btn alt" href="https://github.com/sahratan654-ui" target="_blank"
+                        rel="noopener noreferrer">GitHub · sahratan654-ui</a>
+                    <a class="btn alt" href="https://www.linkedin.com/in/ratan-sah-207798393" target="_blank"
+                        rel="noopener noreferrer">LinkedIn · Ratan Prakash Sah</a>
                     <a class="btn alt" href="https://www.facebook.com/saksham.karna.2025" target="_blank"
-                        rel="noopener noreferrer">Facebook · Saksham Karn</a>
-                    <a class="btn alt" href="https://www.instagram.com/karnasaksham7/" target="_blank"
-                        rel="noopener noreferrer">Instagram · karnasaksham7</a>
-                    <a class="btn alt" href="https://sakshamkarn.graphy.com/" target="_blank"
-                        rel="noopener noreferrer">Website · Online Free E-Book</a>
+                        rel="noopener noreferrer">Facebook · Ratan prakash sah</a>
+                    <a class="btn alt" href="https://www.instagram.com/ratan_sah143/" target="_blank"
+                        rel="noopener noreferrer">Instagram · ratan_sah143</a>
+                    <a class="btn alt" href="https://sahratan654-ui.github.io/" target="_blank"
+                        rel="noopener noreferrer">Website · RATAN.SEC Portfolio</a>
                 </div>
                 <form class="card" id="cf" novalidate><input class="hp" id="hp" tabindex="-1" autocomplete="off"
                         aria-hidden="true">
                     <h3>Send a message</h3>
                     <label for="fn">Name</label><input class="f" id="fn" autocomplete="name" required>
                     <div class="err" id="en"></div>
+                    <label for="ft">Schedule Date & Time</label>
+                    <input class="f" id="ft" type="datetime-local" required>
+                    <div class="err" id="et"></div>
                     <label for="fe">Email</label><input class="f" id="fe" type="email" autocomplete="email" required>
                     <div class="err" id="ee"></div>
                     <label for="fm">Message</label><textarea class="f" id="fm" rows="5" required></textarea>
                     <div class="err" id="em"></div>
                     <button class="btn" type="submit">Send Message</button>
-                    <p class="meta">Opens your email app with the message prefilled. No keys or servers involved.</p>
+                    <p class="meta">Submit your appointment request. I will contact you to confirm the selected time.</p>
                     <div id="fs" role="status" class="meta"></div>
                 </form>
             </div>
         </section>
     </main>
     <footer>
-        <p>© <span id="yr"></span> Saksham Karn · Cybersecurity Portfolio · Bengaluru, India · Built for learning and defense. Lab data on this site is simulated.</p>
+        <p>© <span id="yr"></span> Ratan Prakash Sah · Cybersecurity Portfolio · Nepal · Built for learning and defense. Lab data on this site is simulated.</p>
         <p>Five flags are hidden on this page. Curious people click things. <button id="fg"
                 aria-label="Hidden flag">◈</button></p>
     </footer>
 
+
+
+
+
     <script>
         const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, sleep = ms => new Promise(r => setTimeout(r, ms));
-        const EMAIL = 'rickeykrn@gmail.com', RESUME_URL = '';
-        // OWNER CONFIG: fill these in with real data (empty = hidden, so no broken links)
-        const CERT_LINKS = {}, RECS = [], SHOTS = [], REPORT_URL = '', FORM_ENDPOINT = '';
+        const EMAIL = 'sahratan654@gmail.com';
+        const RESUME_URL = 'assets/Ratan_Prakash_Sah_Resume.pdf';
+
+        // OWNER CONFIG
+        const CERT_LINKS = {
+            '25-Hour Professional Python Training': '',
+            'Lincoln Fest 2026 - Robotics Project Showcase': ''
+        };
+
+        const RECS = [];
+        const SHOTS = [];
+        const REPORT_URL = '';
+        const FORM_ENDPOINT = 'https://formspree.io/f/xoedgvzl';
         // RECS: [{name,role,text}] real recommendations only. SHOTS: ['assets/wazuh-1.png']. REPORT_URL: 'assets/sample-report.pdf'. FORM_ENDPOINT: a free Formspree URL.
-        const EV = { 'burp suite': 'exp-3j', 'nmap': 'exp-3j', 'dirsearch': 'exp-3j', 'vulnerability assessment': 'exp-3j', 'vulnerability identification': 'exp-3j', 'web application security': 'exp-3j', 'security remediation': 'exp-3j', 'website security review': 'exp-3j', 'wazuh (siem/xdr)': 'pj-0', 'docker': 'pj-0', 'alert triage': 'pj-0', 'log analysis': 'pj-0', 'incident reporting': 'pj-0', 'security event monitoring': 'pj-0', 'security hardening': 'pj-0', 'packet analysis': 'pj-1', 'tcp/ip': 'pj-1', 'dns': 'pj-1', 'network monitoring': 'pj-1' };
-        const SK = [['Security Operations', ['Security Event Monitoring', 'Log Analysis', 'Alert Triage', 'Incident Reporting', 'Incident Analysis Fundamentals', 'Security Hardening']], ['Cybersecurity', ['Vulnerability Assessment', 'Vulnerability Identification', 'Web Application Security', 'Security Remediation', 'Website Security Review']], ['Networking', ['TCP/IP', 'OSI Model', 'DNS', 'DHCP', 'Routing and Switching', 'VPN', 'Packet Analysis', 'Network Monitoring', 'Network Troubleshooting']], ['Security Tools', ['Wazuh (SIEM/XDR)', 'Wireshark', 'Nmap', 'Burp Suite', 'dirsearch', 'Kali Linux']], ['Systems & Tools', ['Linux (Kali, Ubuntu)', 'Windows', 'Docker', 'SSH', 'PuTTY', 'VMware', 'VirtualBox']], ['Programming', ['Python', 'Shell Scripting', 'Java', 'C', 'R']]];
-        const CE = [['Certified in Cybersecurity Assessment', 'LearnTube.AI'], ['Certified in Cybersecurity Fundamentals', 'Certificate'], ['Certified in Ethical Hacking Assessments', 'LearnTube.AI'], ['Certified in Linux Basic to Linux Advanced', 'LearnTube.AI'], ['Certified in Data Analysis and Job Simulation Visualization', 'Accenture'], ['Master Certification in AI Tools and ChatGPT Workshop', 'BE10X'], ['Cyber Job Simulation', 'Deloitte'], ['GenAI Powered Data Analytics Job Simulation', 'Tata']];
-        const PJ = [['Wazuh SOC Level 1 (L1) Home Lab', 'Built', 'A single-node Wazuh SIEM/XDR lab running on Docker, built to practise the daily work of a SOC Level 1 analyst: security monitoring, log analysis, alert investigation and incident reporting. Everything runs in my own home environment, so I can study safely how security events are generated, prioritised and documented.', 'This is my main hands-on SOC project, and it shows how I work: evidence first, no assumptions.', ['Wazuh', 'Docker', 'Linux', 'SIEM/XDR', 'Alert Triage', 'Log Analysis', 'Incident Reporting'], ['Investigated Wazuh alerts, including Rule ID 19007, reviewing rule descriptions, severity levels, usernames, source IPs and authentication results.', 'Performed SOC L1 alert triage by examining available evidence and documenting findings without assuming unverified facts.', 'Prepared structured security incident and alert triage reports using evidence-based incident classification.', 'Reviewed lab hardening measures, exposed service ports, container status and security configuration checks.', 'Produced IT hygiene reporting to understand how security events are identified, investigated and documented.']],
-        ['Packet Analyser', 'Project', 'A network traffic analysis tool for inspecting packet-level data. It lets me look inside captured traffic to see how information moves across a network, which protocols are involved, and where unusual patterns might appear.', 'Packet-level visibility is a core SOC skill: it helps confirm what actually happened on the network behind an alert. This project reinforces my TCP/IP, DNS and packet analysis fundamentals.', ['Packet Analysis', 'TCP/IP', 'DNS', 'Network Monitoring'], []],
-        ['Motion Detector', 'Project', 'A movement detection project that senses motion and raises an alert when it happens. It is a practical exercise in turning a raw input into a meaningful event and notifying someone.', 'It is the same detect-and-alert idea that sits behind security monitoring, where tools raise alerts for analysts to review.', ['Detection', 'Alerting', 'Monitoring'], []],
-        ['Smart Safety Application', 'Project', 'A safety-focused application built around helping people stay safe. It reflects my interest in using technology for protection and awareness.', 'The same motivation drives my cybersecurity awareness sessions with students: practical safety for everyday users.', ['Application Development', 'User Safety'], []],
-        ['AI Virtual Assistant (Jarvis)', 'Project', 'A voice-based assistant that automates everyday tasks, so a spoken request can replace doing it by hand. I built it as a hands-on way to explore automation and voice interaction.', 'Automation matters in security operations too, where repetitive work is scripted so analysts can spend their time investigating.', ['Voice Interaction', 'Automation', 'AI'], []],
-        ['Personal Cybersecurity Portfolio', 'Live', 'This website: a SOC-inspired portfolio with a simulated terminal, a clearly labelled simulated security lab and a SOC triage challenge. It brings my resume, skills, certifications and projects together in one responsive page.', 'It is a place to show how I think about security, with honesty about what is real and what is simulated.', ['HTML', 'CSS', 'JavaScript', 'Responsive Design', 'Accessibility'], []]];
-        const h = (t) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-        $('#skillGrid').innerHTML = SK.map(s => `<div class="card rv"><h3>${h(s[0])}</h3>${s[1].map(t => EV[t.toLowerCase()] ? `<button class="tag ev" data-ev="${EV[t.toLowerCase()]}" title="See where I used this">${h(t)} ↗</button>` : `<span class="tag">${h(t)}</span>`).join('')}</div>`).join('');
-        $('#certGrid').innerHTML = CE.map(c => `<div class="card rv cert"><b>✔</b><div><div>${h(c[0])}</div><div class="meta">${h(c[1])}</div>${CERT_LINKS[c[0]] ? `<a href="${h(CERT_LINKS[c[0]])}" target="_blank" rel="noopener noreferrer">Verify ↗</a>` : ''}</div></div>`).join('');
-        $('#pjGrid').innerHTML = PJ.map((p, i) => `<article id="pj-${i}" class="card pc rv${p[5].length ? ' f' : ''}"><div class="pa"><span class="st ${p[1] == 'Project' ? 'pl' : 'ok'}">${p[1]}</span><h3>${h(p[0])}</h3><p>${h(p[2])}</p><p class="meta">${h(p[3])}</p><div class="tg">${p[4].map(x => `<span class="tag">${h(x)}</span>`).join('')}</div></div>${p[5].length ? '<ul>' + p[5].map(b => '<li>' + h(b) + '</li>').join('') + '</ul>' : ''}</article>`).join('');
-        document.querySelectorAll('.pj').forEach(b => b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') != 'true'));
+        const EV = {
+            'authentication': 'pj-0',
+            'application security': 'pj-0',
+            'cybersecurity': 'pj-0',
+            'solar tracking': 'pj-1',
+            'smart lighting': 'pj-1',
+            'technology': 'pj-1'
+        };
+        const SK = [
+            ['Cybersecurity', [
+                'Cybersecurity Fundamentals',
+                'Security Operations Fundamentals',
+                'Vulnerability Assessment Fundamentals',
+                'Web Application Security',
+                'Incident Response Fundamentals'
+            ]],
+            ['Networking', [
+                'Networking Fundamentals',
+                'TCP/IP',
+                'OSI Model',
+                'DNS',
+                'Network Analysis'
+            ]],
+            ['Security Tools', [
+                'Kali Linux',
+                'Nmap',
+                'Metasploit',
+                'Docker',
+                'Burp Suite'
+            ]],
+            ['Operating Systems', [
+                'Linux',
+                'Windows',
+                'Ubuntu',
+                'VirtualBox'
+            ]],
+            ['Programming', [
+                'Python',
+                'HTML',
+                'CSS',
+                'JavaScript'
+            ]]
+        ];
+
+
+
+        const CE = [
+    [
+        '25-Hour Professional Python Training',
+        'Broadway Infosys & Lincoln International College',
+        'assets/python-certificate.webp',
+        '12 August 2025',
+        '25 Hours',
+        'Successfully completed 25 hours of professional Python training.',
+        'Certificate of Achievement'
+    ],
+    [
+        'Lincoln Fest 2026 - Robotics Project Showcase',
+        'Lincoln International College of Management and IT',
+        'assets/lincoln-fest-certificate.webp',
+        '2026',
+        'Event Participation',
+        'Participated and contributed to the Lincoln Fest 2026 Robotics Project Showcase.',
+        'Certificate of Participation'
+    ]
+];
+
+
+
+        const PJ = [
+            [
+                'TechElite Solutions Secure Authentication System',
+                'Project',
+                'A security-focused authentication project exploring secure login systems, authentication concepts and application security.',
+                'This project helped me understand the importance of protecting user accounts and designing secure authentication workflows.',
+                ['Cybersecurity', 'Authentication', 'Application Security'],
+                [],
+                'assets/techelite-project.webp',
+                ''
+            ],
+            [
+                'Solar Panel Tracking with Smart Street Light',
+                'Project',
+                'An academic technology project combining solar panel tracking with an intelligent street lighting concept.',
+                'This project helped me explore practical technology solutions through system design and implementation.',
+                ['Solar Tracking', 'Smart Lighting', 'Technology'],
+                [],
+                'assets/solar-project.webp',
+                ''
+            ]
+        ];
+
+
+
+
+            
+    const h = (t) => t.replace(/[&<>"]/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+    }[c]));
+
+    $('#skillGrid').innerHTML = SK.map(s =>
+        `<div class="card rv"><h3>${h(s[0])}</h3>${s[1].map(t =>
+            EV[t.toLowerCase()]
+                ? `<button class="tag ev" data-ev="${EV[t.toLowerCase()]}" title="See where I used this">${h(t)} ↗</button>`
+                : `<span class="tag">${h(t)}</span>`
+        ).join('')}</div>`
+    ).join('');
+
+    // Certificate cards
+    $('#certGrid').innerHTML = CE.map((c, i) => `
+        <div class="card rv cert cert-card">
+            <img class="cert-preview" src="${h(c[2])}" alt="${h(c[0])}">
+            <div class="cert-info">
+                <span class="st ok">✔ ${h(c[6])}</span>
+                <h3>${h(c[0])}</h3>
+                <p class="meta">${h(c[1])}</p>
+                <button class="btn cert-view" type="button" data-cert="${i}">
+                    View Certificate ↗
+                </button>
+            </div>
+        </div>
+    `).join('');
+
+    // Certificate popup
+    $('#certGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cert]');
+        if (!btn) return;
+
+        const c = CE[Number(btn.dataset.cert)];
+        if (!c) return;
+
+        $('#certModalTitle').textContent = c[0];
+        $('#certModalImage').src = c[2];
+        $('#certModalImage').alt = c[0];
+        $('#certModalInstitution').textContent = c[1];
+        $('#certModalDate').textContent = c[3];
+        $('#certModalDuration').textContent = c[4];
+        $('#certModalDescription').textContent = c[5];
+        $('#certModalAchievement').textContent = c[6];
+
+        $('#certOpenFull').href = c[2];
+        $('#certDownload').href = c[2];
+        $('#certDownload').download = c[2].split('/').pop();
+
+        $('#certModal').classList.add('show');
+        document.body.classList.add('modal-view');
+    });
+
+    $('#certClose').addEventListener('click', () => {
+        $('#certModal').classList.remove('show');
+        document.body.classList.remove('modal-view');
+    });
+
+    $('#certModal').addEventListener('click', e => {
+        if (e.target.id === 'certModal') {
+            $('#certModal').classList.remove('show');
+        }
+    });
+
+
+
+
+
+// Project cards — original structure preserved
+$('#pjGrid').innerHTML = PJ.map((p, i) => `
+    <article id="pj-${i}" class="card pc rv">
+        <img class="project-preview"
+             src="${h(p[6])}"
+             alt="${h(p[0])}"
+             onerror="this.style.display='none'">
+
+        <div class="pa">
+            <span class="st pl">${h(p[1])}</span>
+            <h3>${h(p[0])}</h3>
+            <p>${h(p[2])}</p>
+            <div class="tg">
+                ${p[4].map(x => `<span class="tag">${h(x)}</span>`).join('')}
+            </div>
+            <button class="btn project-view"
+                    type="button"
+                    data-project="${i}">
+                View Details ↗
+            </button>
+        </div>
+    </article>
+`).join('');
+
+
+
+
+// ===== PROJECT DETAILS POPUP =====
+$('#pjGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-project]');
+    if (!btn) return;
+
+    const p = PJ[Number(btn.dataset.project)];
+    if (!p) return;
+
+    $('#projectModalTitle').textContent = p[0];
+    $('#projectModalType').textContent = p[1];
+    $('#projectModalImage').src = p[6];
+    $('#projectModalImage').alt = p[0];
+    $('#projectModalDescription').textContent = p[2];
+    $('#projectModalDetails').textContent = p[3];
+
+    $('#projectModalTags').innerHTML = p[4]
+        .map(tag => `<span class="tag">${h(tag)}</span>`)
+        .join('');
+
+    $('#projectOpenImage').href = p[6];
+
+    const download = $('#projectDownload');
+
+    if (p[7]) {
+        download.href = p[7];
+        download.download = '';
+        download.hidden = false;
+    } else {
+        download.hidden = true;
+        download.removeAttribute('href');
+    }
+
+    $('#projectModal').classList.add('show');
+    document.body.classList.add('modal-view');
+
+});
+
+    // Close project popup
+    $('#projectClose').addEventListener('click', () => {
+        $('#projectModal').classList.remove('show');
+        document.body.classList.remove('modal-view');
+    });
+    // Close when clicking outside popup
+    $('#projectModal').addEventListener('click', e => {
+        if (e.target.id === 'projectModal') {
+            $('#projectModal').classList.remove('show');
+            document.body.classList.remove('modal-view');
+        }
+});
+
+
+
+document.querySelectorAll('.pj').forEach(b =>
+    b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') != 'true')
+);
+
+        
         // reveal + active nav
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
         document.querySelectorAll('.rv').forEach(e => io.observe(e));
         const links = [...document.querySelectorAll('nav a')], so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') == '#' + e.target.id)) }), { rootMargin: '-45% 0px -50% 0px' });
         document.querySelectorAll('main section[id]').forEach(s => so.observe(s));
-        const bg = $('#burger'), mn = $('#menu'); if (bg && mn) { bg.onclick = () => bg.setAttribute('aria-expanded', mn.classList.toggle('open')); mn.onclick = e => { if (e.target.tagName == 'A') { mn.classList.remove('open'); bg.setAttribute('aria-expanded', 'false') } } }
+        
+        // Mobile navigation
+        const bg = $('#burger');
+        const mn = $('#menu');
+
+        if (bg && mn) {
+            function closeMenu() {
+                mn.classList.remove('open');
+                bg.setAttribute('aria-expanded', 'false');
+                bg.textContent = 'MENU';
+            }
+
+            bg.onclick = () => {
+                const isOpen = mn.classList.toggle('open');
+
+                bg.setAttribute('aria-expanded', String(isOpen));
+                bg.textContent = isOpen ? '✕' : 'MENU';
+            };
+
+            mn.onclick = e => {
+                if (e.target.closest('a')) {
+                    closeMenu();
+                }
+            };
+
+            // Close menu automatically when scrolling
+            window.addEventListener('scroll', () => {
+                if (mn.classList.contains('open')) {
+                    closeMenu();
+                }
+            }, { passive: true });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', e => {
+                if (
+                    mn.classList.contains('open') &&
+                    !mn.contains(e.target) &&
+                    !bg.contains(e.target)
+                ) {
+                    closeMenu();
+                }
+            });
+        }
+
         $('#yr').textContent = new Date().getFullYear();
+        
+        
         // typing
         async function type(el, t, sp = 28) { if (RM) { el.textContent = t; return } for (const ch of t) { el.textContent += ch; await sleep(sp) } }
         (async () => {
-            await type($('#b1'), '> INITIALIZING SECURE CONNECTION...'); await sleep(RM ? 0 : 250); await type($('#b2'), '> IDENTITY VERIFIED: SAKSHAM KARN');
-            const L = ['$ whoami', 'Saksham Karn', '', '$ mission', 'Detect threats. Investigate vulnerabilities. Strengthen defenses.', '', '$ status', 'Ready to learn. Ready to defend.'], o = $('#hterm');
+            await type($('#b1'), '> INITIALIZING SECURE CONNECTION...'); await sleep(RM ? 0 : 250); await type($('#b2'), '> IDENTITY VERIFIED: RATAN PRAKASH SAH'); await sleep(RM ? 0 : 250);
+            const L = ['$ whoami', 'Ratan Prakash Sah', '', '$ mission', 'Learn cybersecurity. Investigate threats. Strengthen digital defenses.', '', '$ status', 'Ready to learn. Ready to defend.'], o = $('#hterm');
             for (const l of L) { if (l[0] == '$' && !RM) await sleep(300); await type(o, l + '\n', l[0] == '$' ? 55 : 14) }
         })();
+        
+        
         // matrix rain
         (function () {
-            const c = $('#rain'), x = c.getContext('2d'), streams = ['ANRIC', 'SAKSHAM', 'SPYDE', 'ANSHU', '127001']; let w, h, dr, raf = 0, last = 0;
+            const c = $('#rain'), x = c.getContext('2d'), streams = ['RATAN', 'RATAN.SEC', 'SOC','127001']; let w, h, dr, raf = 0, last = 0;
             function resize() { w = c.width = innerWidth; h = c.height = innerHeight; const cols = Math.ceil(w / 24); dr = Array.from({ length: cols }, () => ({ y: Math.random() * h, text: streams[Math.random() * streams.length | 0], offset: Math.random() * 10 | 0, speed: .35 + Math.random() * .25 })); draw() }
             function draw() { x.clearRect(0, 0, w, h); x.fillStyle = window.__g || '#00ff88'; x.font = '600 16px monospace'; x.shadowColor = window.__g || '#00ff88'; x.shadowBlur = 5; dr.forEach((d, i) => { for (let j = 0; j < 12; j++) { const y = d.y - j * 22; if (y >= -20 && y < h + 20) x.fillText(d.text[(j + d.offset) % d.text.length], i * 24, y) } }); x.shadowBlur = 0 }
             function frame(t) { raf = 0; if (document.hidden) return; if (t - last > 32) { const dt = last ? Math.min(t - last, 100) : 32; last = t; for (const d of dr) { d.y += d.speed * dt / 16; if (d.y - 11 * 22 > h) { d.y = -Math.random() * 200; d.text = streams[Math.random() * streams.length | 0]; d.offset = Math.random() * 10 | 0 } } draw() } raf = requestAnimationFrame(frame) }
             function start() { if (!RM && !document.hidden && !raf) raf = requestAnimationFrame(frame) }
             resize(); addEventListener('resize', resize); document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0 } else start() }); start()
         })();
+
+
         // connected web background
         (function () {
             const c = $('#web'), x = c.getContext('2d'); let w, h, dpr, points = [], raf = 0, last = 0;
@@ -1817,14 +2553,17 @@
             function start() { if (!RM && !document.hidden && !raf) raf = requestAnimationFrame(frame) }
             resize(); if (!RM) start(); addEventListener('resize', resize); document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0 } else start() })
         })();
+
+
+
         // terminal
         const OUT = {
-            help: () => 'Commands: help, about, skills, projects, certifications, contact, education, resume, triage, nmap, clear\nHidden command: try  sudo hire saksham', nmap: () => { setTimeout(() => { location.hash = '#nmap' }, 400); return 'Opening the Nmap simulator (fictional targets only)…' }, 'cat flag.txt': () => { window.flag && window.flag('shell'); return 'FLAG{curious_minds_defend_better}\nNice find.' }, education: () => 'BCA, St. George College of Management and Science (expected 2027)', resume: () => { $('#resume').click(); return 'Starting resume download…' }, triage: () => { setTimeout(() => { location.hash = '#triage' }, 400); return 'Loading the SOC triage challenge (simulated)…' }, whoami: () => 'Saksham Karn: ethical hacker in training, aspiring SOC analyst.', 'sudo hire saksham': () => { setTimeout(() => { location.hash = '#contact' }, 1200); return '[sudo] password for recruiter: ********\nACCESS GRANTED. Great choice. Opening contact channel…' },
-            about: () => 'Saksham Karn: final-year BCA student (St. George College of Management and Science, expected 2027) seeking an entry-level SOC Analyst L1 / Cybersecurity Analyst role.',
+            help: () => 'Commands: help, about, skills, projects, certifications, contact, education, resume, triage, nmap, clear\nHidden command: try  sudo hire ratan', nmap: () => { setTimeout(() => { location.hash = '#nmap' }, 400); return 'Opening the Nmap simulator (fictional targets only)…' }, 'cat flag.txt': () => { window.flag && window.flag('shell'); return 'FLAG{curious_minds_defend_better}\nNice find.' }, education: () => 'Bachelor of Information Technology (BIT), Lincoln International College (2024–2028)', resume: () => { $('#resume').click(); return 'Starting resume download…' }, triage: () => { setTimeout(() => { location.hash = '#triage' }, 400); return 'Loading the SOC triage challenge (simulated)…' }, whoami: () => 'Ratan Prakash Sah: BIT student, cybersecurity enthusiast and aspiring SOC Analyst.', 'sudo hire ratan': () => { setTimeout(() => { location.hash = '#contact' }, 1200); return '[sudo] password for recruiter: ********\nACCESS GRANTED. Great choice. Opening contact channel…' },
+            about: () => 'Ratan Prakash Sah: BIT student at Lincoln International College (2024–2028), based in Nepal, building a career in cybersecurity and aspiring to become a SOC Analyst.',
             skills: () => SK.map(s => '• ' + s[0] + ': ' + s[1].join(', ')).join('\n'),
             projects: () => PJ.map(p => '• ' + p[0] + ' [' + p[1] + ']').join('\n'),
             certifications: () => CE.map(c => '• ' + c[0] + ' — ' + c[1]).join('\n'),
-            contact: () => 'Email: ' + EMAIL + '\nGitHub: https://github.com/karnarickey\nLinkedIn: https://www.linkedin.com/in/saksham-karn-13502135b/\nWebsite: https://sakshamkarn.graphy.com/\nFacebook: https://www.facebook.com/saksham.karna.2025\nInstagram: https://www.instagram.com/karnasaksham7/'
+            contact: () => 'Email: ' + EMAIL + '\nGitHub: https://github.com/sahratan654-ui\nLinkedIn: https://www.linkedin.com/in/ratan-sah-207798393\nWebsite: https://sahratan654-ui.github.io/\nFacebook: https://www.facebook.com/share/1Kd1jCsh48/\nInstagram: https://www.instagram.com/ratan_sah143/'
         };
         const to = $('#tout'), ci = $('#cmd'); to.textContent = 'Simulated shell ready. Type "help".\n';
         function add(t) { const d = document.createElement('div'); d.textContent = t; to.appendChild(d); to.scrollTop = to.scrollHeight }
@@ -1850,16 +2589,88 @@
             new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !run) { run = true; loop() } else if (!v) run = false }).observe(T);
             setInterval(() => { if (run) { gd.push(Math.max(5, Math.min(95, gd[gd.length - 1] + (Math.random() - .5) * 22))); gd.shift() } }, 600); setInterval(() => { if (run) alert() }, 2600)
         })();
+
+
+
+
         // resume + form
         const RB = '';
-        $('#resume').addEventListener('click', async e => { if (!RB) return; e.preventDefault(); const t = $('#toast'); try { const d = window.claude && await window.claude.use('downloads'); if (!d) { t.textContent = 'Download isn’t available in this view. Open the page in a normal browser tab to get the PDF.'; return } const b = atob(RB), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++)u[i] = b.charCodeAt(i); await d.save({ filename: 'Saksham_Karn_Resume.pdf', data: u }); t.textContent = 'Resume PDF ready.' } catch (x) { t.textContent = x && x.code == 'declined' ? 'Download cancelled.' : 'Download failed. Please try again.' } });
+        $('#resume').addEventListener('click', async e => { if (!RB) return; e.preventDefault(); const t = $('#toast'); try { const d = window.claude && await window.claude.use('downloads'); if (!d) { t.textContent = 'Download isn’t available in this view. Open the page in a normal browser tab to get the PDF.'; return } const b = atob(RB), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++)u[i] = b.charCodeAt(i); await d.save({ filename: 'Ratan_Prakash_Sah_Resume.pdf', data: u }); t.textContent = 'Resume PDF ready.' } catch (x) { t.textContent = x && x.code == 'declined' ? 'Download cancelled.' : 'Download failed. Please try again.' } });
+        
         $('#cf').addEventListener('submit', e => {
-            e.preventDefault(); const n = $('#fn').value.trim(), m = $('#fe').value.trim(), b = $('#fm').value.trim();
-            const en = n.length < 2 ? 'Please enter your name.' : '', ee = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) ? '' : 'Please enter a valid email.', em = b.length < 10 ? 'Message should be at least 10 characters.' : '';
-            $('#en').textContent = en; $('#ee').textContent = ee; $('#em').textContent = em; if (en || ee || em) return;
-            if ($('#hp').value) return; if (FORM_ENDPOINT) { $('#fs').textContent = 'Sending…'; fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: n, email: m, message: b }) }).then(r => { $('#fs').textContent = r.ok ? 'Message sent. Thank you!' : 'Could not send. Please email me directly.'; if (r.ok) e.target.reset() }).catch(() => { $('#fs').textContent = 'Could not send. Please email me directly.' }); return }
-            $('#fs').textContent = 'Opening your email app…'; location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Portfolio message from ' + n) + '&body=' + encodeURIComponent(b + '\n\nReply to: ' + m)
-        });
+            e.preventDefault();
+
+            const n = $('#fn').value.trim();
+            const t = $('#ft').value;
+            const m = $('#fe').value.trim();
+            const b = $('#fm').value.trim();
+
+            const en = n.length < 2 ? 'Please enter your name.' : '';
+            const et = !t || new Date(t).getTime() <= Date.now()
+                ? 'Please select a future appointment date and time.' : '';
+            const ee = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)
+                ? '' : 'Please enter a valid email.';
+            const em = b.length < 10
+                ? 'Message should be at least 10 characters.' : '';
+
+            $('#en').textContent = en;
+            $('#et').textContent = et;
+            $('#ee').textContent = ee;
+            $('#em').textContent = em;
+
+            if (en || et || ee || em) return;
+            if ($('#hp').value) return;
+
+            const appointmentTime = new Date(t).toLocaleString();
+
+            if (FORM_ENDPOINT) {
+                $('#fs').textContent = 'Submitting your appointment request...';
+
+                fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: n,
+                        appointment_time: appointmentTime,
+                        email: m,
+                        message: b
+                    })
+                })
+                .then(r => {
+                    if (!r.ok) throw new Error('Submission failed');
+
+                    $('#appointmentPopupMessage').textContent =
+                        `Congratulations, ${n}! Your appointment request has been received. I will contact you at ${m} to confirm the time.`;
+
+                    $('#appointmentPopup').classList.add('show');
+                    $('#fs').textContent = '';
+
+                    e.target.reset();
+                })
+                .catch(() => {
+                    $('#fs').textContent =
+                        'Could not submit your request. Please try again or email me directly.';
+                });
+
+                return;
+                }
+
+                $('#fs').textContent = 'Opening your email app...';
+
+                location.href = 'mailto:' + EMAIL +
+                    '?subject=' + encodeURIComponent('Appointment request from ' + n) +
+                    '&body=' + encodeURIComponent(
+                        'Name: ' + n +
+                        '\nAppointment: ' + appointmentTime +
+                        '\nEmail: ' + m +
+                        '\nMessage: ' + b
+                    );
+                });
+ 
+
 
         // scroll progress, cursor spotlight, card glow, photo tilt
         (function () {
@@ -1869,6 +2680,8 @@
             addEventListener('pointermove', e => { window.__m = { x: e.clientX, y: e.clientY }; if (fine) { const s = document.body.style; s.setProperty('--mx', e.clientX + 'px'); s.setProperty('--my', e.clientY + 'px') } const c = e.target.closest && e.target.closest('.card'); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--px', e.clientX - r.left + 'px'); c.style.setProperty('--py', e.clientY - r.top + 'px') } }, { passive: true });
             const ph = $('.photo'); if (ph && fine && !RM) { ph.addEventListener('pointermove', e => { const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; ph.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)` }); ph.addEventListener('pointerleave', () => { ph.style.transform = '' }) }
         })();
+
+
         // SOC triage game (all scenarios fictional)
         const TG = [['ALERT-1 · auth.log [SIM]', '47 failed SSH logins for “root” from one external IP in 2 minutes, followed by 1 successful login from the same IP.', 'esc', 'Escalate. A success right after a burst of failures suggests the brute force worked. Contain and escalate; don’t close it.'],
         ['ALERT-2 · auth.log [SIM]', '1 failed login for user “priya” from her usual office IP at 09:02, right after a scheduled password reset. No other events.', 'ben', 'Benign. A single failure from a known IP after a reset is expected. Document it and move on.'],
@@ -1887,21 +2700,152 @@
             show()
         })();
 
+
+
+
         // sound (off by default)
         let SND = false, AC; function tick(hi) { if (!SND) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = hi ? 1400 : 900; g.gain.value = .03; o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + .04) } catch (e) { } }
         $('#snd').onclick = e => { SND = !SND; e.target.setAttribute('aria-pressed', SND); e.target.textContent = SND ? 'Sound on' : 'Sound off'; tick() };
+        
+        
+       
         // themes + recruiter mode
-        const dock = $('#dock'); function setTh(v, go) { document.body.dataset.th = v; window.__g = { '': '#00ff88', cyan: '#00c8ff', blue: '#4da3ff', light: '#00ff88' }[v]; try { localStorage.setItem('th', v) } catch (e) { } dock.querySelectorAll('[data-tb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tb == v)); if (go) scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }) }
-        document.addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (b) setTh(b.dataset.tb, b.id != 'x' && !dock.contains(b)); const v = e.target.closest('.ev'); if (v) { const el = document.getElementById(v.dataset.ev); if (el) { el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200) } } });
+        const dock = $('#dock');
+
+
+                // Theme dropdown open / close
+        const themeToggle = $('#themeToggle');
+
+        themeToggle.addEventListener('click', () => {
+            const isOpen = dock.classList.toggle('open');
+            themeToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        // Close dropdown after selecting an option
+        dock.addEventListener('click', e => {
+            if (e.target.closest('button')) {
+                dock.classList.remove('open');
+                themeToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+// Close dropdown when clicking outside
+document.addEventListener('click', e => {
+    if (!e.target.closest('.theme-menu')) {
+        dock.classList.remove('open');
+        themeToggle.setAttribute('aria-expanded', 'false');
+    }
+});
+
+        function setTh(v, go) {
+            document.body.dataset.th = v;
+
+            window.__g = {
+                '': '#00ff88',
+                cyan: '#00c8ff',
+                blue: '#4da3ff',
+                light: '#00ff88',
+                dark: '#00ff88'
+            }[v];
+
+            try {
+                localStorage.setItem('th', v);
+            } catch (e) {}
+
+            dock.querySelectorAll('[data-tb]').forEach(b =>
+                b.setAttribute('aria-pressed', b.dataset.tb == v)
+            );
+
+            if (go) {
+                scrollTo({
+                    top: 0,
+                    behavior: RM ? 'auto' : 'smooth'
+                });
+            }
+        }
+
+        document.addEventListener('click', e => {
+            const b = e.target.closest('[data-tb]');
+
+            if (b) {
+                setTh(b.dataset.tb, b.id != 'x' && !dock.contains(b));
+            }
+
+            const v = e.target.closest('.ev');
+
+            if (v) {
+                const el = document.getElementById(v.dataset.ev);
+
+                if (el) {
+                    el.scrollIntoView({
+                        behavior: RM ? 'auto' : 'smooth',
+                        block: 'center'
+                    });
+
+                    el.classList.add('flash');
+                    setTimeout(() => el.classList.remove('flash'), 2200);
+                }
+            }
+        });
+
         $('#recdl').onclick = () => $('#resume').click();
-        let sv = ''; try { sv = localStorage.getItem('th') || '' } catch (e) { } setTh(['', 'cyan', 'blue', 'light'].includes(sv) ? sv : '', false);
-        // intro
+
+        
+                // intro
         (function () {
-            const el = $('#intro'); let seen = 0; try { seen = sessionStorage.getItem('si') } catch (e) { } if (seen || RM) { el.remove(); return }
-            const ln = ['> AUTHENTICATING VISITOR...', '> SECURE CHANNEL ESTABLISHED', '> WELCOME TO SAKSHAM KARN’S TERMINAL'], p = $('#ip'); let k = 0;
-            const done = () => { el.classList.add('off'); setTimeout(() => el.remove(), 500); try { sessionStorage.setItem('si', '1') } catch (e) { } };
-            $('#skip').onclick = done; setTimeout(done, 3600); const iv = setInterval(() => { if (k < ln.length) p.textContent += ln[k++] + '\n'; else clearInterval(iv) }, 700); $('#skip').focus()
-        })();
+            const el = $('#intro');
+            let seen = 0;
+
+            try {
+                seen = sessionStorage.getItem('si');
+            } catch (e) {}
+
+
+
+            // Show theme immediately if intro was already completed
+            if (seen || RM) {
+                el.remove();
+                $('.theme-menu').classList.add('intro-done');
+                return;
+            }
+
+            const ln = [
+                '> AUTHENTICATING VISITOR...',
+                '> SECURE CHANNEL ESTABLISHED',
+                '> WELCOME TO RATAN PRAKASH SAH TERMINAL'
+            ];
+
+            const p = $('#ip');
+            let k = 0;
+
+            const done = () => {
+                el.classList.add('off');
+
+                setTimeout(() => {
+                    el.remove();
+                    $('.theme-menu').style.display = 'block';
+                }, 500);
+
+                try {
+                    sessionStorage.setItem('si', '1');
+                } catch (e) {}
+            };
+
+            $('#skip').onclick = done;
+            setTimeout(done, 3600);
+
+            const iv = setInterval(() => {
+                if (k < ln.length) {
+                    p.textContent += ln[k++] + '\n';
+                } else {
+                    clearInterval(iv);
+                }
+            }, 700);
+
+            $('#skip').focus();
+            })();
+                    
+        
         // hidden flags
         (function () {
             const F = new Set(), H = $('#hud'), N = 5; try { JSON.parse(localStorage.getItem('fl') || '[]').forEach(k => F.add(k)) } catch (e) { }
@@ -1910,6 +2854,8 @@
             $('.photo figcaption').addEventListener('click', () => flag('badge')); $('#fg').onclick = () => flag('footer');
             const K = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let ki = 0; addEventListener('keydown', e => { ki = e.key == K[ki] ? ki + 1 : (e.key == K[0] ? 1 : 0); if (ki == K.length) { ki = 0; flag('konami') } })
         })();
+        
+        
         // Wazuh case study
         (function () {
             const A = [['Monitored endpoints', 'Systems whose logs and events (for example authentication logs) are collected and sent to the Wazuh manager.'], ['Wazuh manager', 'Receives and decodes events, applies detection rules and raises alerts that carry a rule description and a severity level.'], ['Wazuh indexer', 'Stores and indexes alerts and events so they can be searched and filtered.'], ['Wazuh dashboard', 'The analyst view. I review alert details such as rule descriptions, severity, usernames, source IPs and authentication results.'], ['My triage workflow', 'Examine the evidence, classify the alert, document findings without assuming unverified facts, and write a structured incident report. I did this with alerts including Rule ID 19007.']], G = $('#arch'), D = $('#archd');
@@ -1918,8 +2864,12 @@
             $('#shots').innerHTML = SHOTS.map(s => `<img src="${h(s)}" alt="Wazuh home lab screenshot" loading="lazy">`).join('');
             if (REPORT_URL) $('#rep').innerHTML = `<div class="btns"><a class="btn alt" href="${h(REPORT_URL)}" target="_blank" rel="noopener noreferrer">View sanitised sample triage report</a></div>`
         })();
+        
+        
         // recommendations (only real ones)
         if (RECS.length) { $('#recG').innerHTML = RECS.map(r => `<div class="card"><p>“${h(r.text)}”</p><p class="meta">${h(r.name)} · ${h(r.role)}</p></div>`).join(''); $('#recs').hidden = false }
+        
+        
         // awareness + challenges
         const M = ['T1110 Brute Force', 'T1046 Network Service Discovery', 'T1566 Phishing'];
         const QZ = {
@@ -1927,6 +2877,8 @@
             'MITRE ATT&CK': [['An attacker tries many passwords against one account.', M, 0, 'T1110 Brute Force.'], ['An attacker scans a network to discover which services are open.', M, 1, 'T1046 Network Service Discovery.'], ['A deceptive email tricks a user into opening a harmful link or attachment.', M, 2, 'T1566 Phishing.']],
             'Log anomaly': [['Which log line looks suspicious? A) 09:01 login ok user=amit ip=10.0.0.12  B) 03:12 login ok user=amit ip=203.0.113.9 (new country)  C) 09:05 logout user=amit', ['A', 'B', 'C'], 1, 'B: a login at an unusual hour from an unfamiliar external IP. Worth verifying with the user.'], ['Which request suggests SQL injection? A) GET /products?id=12  B) GET /products?id=12\' OR \'1\'=\'1  C) GET /about', ['A', 'B', 'C'], 1, 'B: the quote and OR \'1\'=\'1 are classic injection probes.'], ['Which suggests data exfiltration? A) a 2 MB download in office hours  B) a 4 GB upload to an unknown external server at 2 AM  C) a small DNS query', ['A', 'B', 'C'], 1, 'B: a large, off-hours upload to an unfamiliar destination.']]
         };
+        
+        
         (function () {
             const tabs = Object.keys(QZ).concat(['Password check']), tb = $('#ctabs'), cq = $('#cq'); let cur = 0, i = 0, sc = 0;
             tb.innerHTML = tabs.map((n, k) => `<button class="btn alt" role="tab" data-k="${k}">${n}</button>`).join('');
@@ -1939,11 +2891,13 @@
             }
             function pw() {
                 cq.innerHTML = `<label for="pwi">Type a made-up password to test. It is checked only in your browser. Never type a real one.</label><input class="f" id="pwi" type="text" autocomplete="off"><div class="bar2"><i id="pwb"></i></div><p id="pwt" class="meta" role="status"></p>`;
-                $('#pwi').oninput = e => { const v = e.target.value, pool = (/[a-z]/.test(v) ? 26 : 0) + (/[A-Z]/.test(v) ? 26 : 0) + (/\d/.test(v) ? 10 : 0) + (/[^\w]/.test(v) ? 32 : 0), bits = v.length * Math.log2(pool || 1), bad = /password|qwerty|1234|letmein/i.test(v), s = bad ? Math.min(15, bits) : bits; $('#pwb').style.width = Math.min(100, s / 80 * 100) + '%'; $('#pwt').textContent = !v ? '' : bad ? 'Contains a very common pattern. Attackers try these first.' : s < 40 ? 'Weak: this could be guessed quickly. Add length.' : s < 65 ? 'Okay, but longer is better.' : 'Strong. A long passphrase of random words is easy to remember and hard to guess.' }
+                $('#pwi').oninput = e => { const v = e.target.value, pool = (/[a-z]/.test(v) ? 26 : 0) + (/[A-Z]/.test(v) ? 26 : 0) + (/\d/.test(v) ? 10 : 0) + (/[^\w]/.test(v) ? 32 : 0), bits = v.length * Math.log2(pool || 1), bad = /password|qwerty|1234|letmein/i.test(v), s = bad ? Math.min(15, bits) : bits; $('#pwb').style.width = Math.min(100, s / 80 * 100) + '%'; $('#pwt').textContent = !v ? '' : bad ? 'Contains a very common pattern. Attackers try these first.' : s < 40 ? 'Weak: this could be guessed quickly. Add length.' : s < 65 ? 'Okay, but longer is better.' : 'Estimated strong. A long, unique passphrase is generally harder to guess. This is only a basic educational estimate.'}
             }
             go()
         })();
 
+        
+        
         // Nmap simulator: fictional lab hosts only, never any network traffic
         (function () {
             const LAB = { '192.0.2.10': ['web01.lab.sim', [[22, 'ssh', 'OpenSSH (simulated)'], [80, 'http', 'nginx (simulated)'], [443, 'https', 'nginx (simulated)']]], '192.0.2.20': ['db01.lab.sim', [[22, 'ssh', 'OpenSSH (simulated)'], [3306, 'mysql', 'MySQL (simulated)']]], '198.51.100.5': ['iot01.lab.sim', [[23, 'telnet', 'BusyBox telnetd (simulated)'], [80, 'http', 'embedded httpd (simulated)']]] }, NM = {}; Object.keys(LAB).forEach(k => NM[LAB[k][0]] = k);
@@ -1955,7 +2909,7 @@
                 for (let k = 1; k < tk.length && !err; k++) { const a = tk[k]; if (a == '-sV') sv = true; else if (a == '-Pn') continue; else if (a == '-p') { const v = tk[++k] || ''; rs = []; v.split(',').forEach(x => { const m = x.match(/^(\d{1,5})(?:-(\d{1,5}))?$/); if (m) rs.push([+m[1], +(m[2] || m[1])]) }); if (!rs.length) err = 'Invalid port list.' } else if (a[0] == '-') err = 'Unsupported option. This simulator supports -sV, -Pn and -p.'; else tg = a.toLowerCase() }
                 if (!err && !tg) err = 'No target specified.';
                 const ip = tg && (LAB[tg] ? tg : NM[tg]);
-                if (!err && !ip) err = 'REFUSED: this is not a simulator lab host. This tool never sends traffic to real systems' + (/sakshamkarn|graphy/.test(tg) ? ', and my own website is off limits too' : '') + '. Scanning systems you do not own or have written permission to test is illegal. Try 192.0.2.10, 192.0.2.20, 198.51.100.5 or web01.lab.sim.';
+                if (!err && !ip) err = 'REFUSED: this is not a simulator lab host. This tool never sends traffic to real systems' + (/ratanprakashsah|ratansec/.test(tg) ? ', and my own website is off limits too' : '') + '. Scanning systems you do not own or have written permission to test is illegal. Try 192.0.2.10, 192.0.2.20, 198.51.100.5 or web01.lab.sim.';
                 if (err) L = ['$ ' + raw, err]; else {
                     const [name, pl] = LAB[ip], sh = pl.filter(p => !rs || rs.some(r => p[0] >= r[0] && p[0] <= r[1])), tot = rs ? rs.reduce((s, r) => s + Math.max(0, r[1] - r[0] + 1), 0) : 1000;
                     L = ['$ ' + raw, 'Starting simulated Nmap scan at ' + new Date().toLocaleTimeString() + ' [SIMULATED]', 'Nmap scan report for ' + name + ' (' + ip + ')', 'Host is up (0.002s latency).', 'Not shown: ' + Math.max(0, tot - sh.length) + ' closed tcp ports', 'PORT'.padEnd(10) + 'STATE SERVICE' + (sv ? '  VERSION' : '')].concat(sh.map(p => (p[0] + '/tcp').padEnd(10) + 'open  ' + p[1].padEnd(8) + (sv ? p[2] : '')), ['', 'Nmap done: 1 IP address (1 host up) scanned in 1.42 seconds [SIMULATED DATA, no packets were sent]'])
@@ -1964,6 +2918,8 @@
             }
             R.onclick = run; I.addEventListener('keydown', e => { if (e.key == 'Enter') run() })
         })();
+        
+        
         // polite, dismissible exit prompt (desktop only, once per session, never blocks leaving)
         (function () {
             const B = $('#bye'); let shown = 0, last = null; const t0 = Date.now(); try { shown = sessionStorage.getItem('bye') } catch (e) { }
@@ -1974,6 +2930,15 @@
             $('#byedl').onclick = () => { $('#resume').click(); close() }
         })();
     </script>
+
+
+<div id="appointmentPopup" class="appointment-popup">
+  <div class="appointment-popup-card">
+    <h2>🎉 Congratulations!</h2>
+    <p id="appointmentPopupMessage"></p>
+    <button class="btn" onclick="document.getElementById('appointmentPopup').classList.remove('show')">Continue</button>
+  </div>
+</div>
 </body>
 
 </html>
